@@ -39,7 +39,7 @@ class Prices(unittest.TestCase):
     def test_stale_only_has_no_current_price(self):
         save_quotes(self.db,[self.quote(observed_at=stamp(self.at-dt.timedelta(days=91)))])  # past the 90-day hold
         self.assertIsNone(self.view()['price'])
-        self.assertEqual(len(self.view()['history']),1)
+        self.assertEqual(len(self.view()['history']),0)  # older than the 90-day window
 
     def test_zero_and_mixed_market_rejected(self):
         for row in [self.quote(price=0),self.quote(market='UK'),self.quote(price=float('nan')),
