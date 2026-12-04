@@ -1,4 +1,374 @@
 {
+  "altman-lot-of-ram": {
+    "updated": "2026-12-04",
+    "sources": [
+      {
+        "name": "PC Gamer",
+        "url": "https://www.pcgamer.com/hardware/memory/i-want-to-be-clear-i-want-people-to-have-a-lot-of-ram-says-sam-altman-weeks-after-seeming-to-say-the-opposite/"
+      },
+      {
+        "name": "MIXED",
+        "url": "https://mixed-news.com/en/sam-altman-wants-people-to-have-ram-semafor-clarification/"
+      },
+      {
+        "name": "80 Level",
+        "url": "https://80.lv/articles/sam-altman-wants-you-to-have-a-lot-of-ram-but-ideally-we-all-should-share-it"
+      }
+    ],
+    "ko": {
+      "title": "“램 많이 가지세요”: 샘 올트먼, 무대에서 다시 해명하다",
+      "desc": "‘PC 속 램은 꽤 끔찍하다’던 샘 올트먼이 Semafor 행사에서 “사람들이 램을 많이 가졌으면 한다”고 말했습니다. 무엇이 바뀌었고 무엇이 그대로인지 정리했습니다.",
+      "lead": "X에 글을 올리고 이름까지 바꿨던 샘 올트먼이, 이번에는 행사 무대에서 직접 말했습니다. “분명히 말하는데, 저는 사람들이 램을 많이 가졌으면 합니다.”",
+      "sections": [
+        {
+          "h": "1. 무대에서 나온 말",
+          "p": [
+            "11월 중순 Semafor가 연 행사에서 올트먼은 램 발언 논란에 대한 질문을 받았습니다. 그는 누구나 자기 컴퓨터에 쓸 램을 넉넉히 살 수 있어야 한다고 답했습니다.",
+            "X에 짧은 글을 올리던 때와 달리, 이번에는 행사장에서 직접 한 말이라 여러 매체가 다시 크게 다뤘습니다. PC Gamer는 “몇 주 전엔 정반대로 말하는 것 같더니”라는 제목을 달았습니다."
+          ]
+        },
+        {
+          "h": "2. 공급을 더 일찍 늘렸어야 했다",
+          "p": [
+            "올트먼은 업계가 메모리 공급망을 더 일찍 키웠어야 했다고도 말했습니다. 지금의 품귀가 갑자기 생긴 일이 아니라는 인정에 가깝습니다.",
+            "램값이 얼마나 올랐는지 묻자 대략적인 숫자를 말하면서도, 정확한 수치는 모른다고 덧붙였습니다. 매일 램값을 적는 저희로서는 조금 서운한 대목입니다."
+          ]
+        },
+        {
+          "h": "3. 그대로인 것",
+          "p": [
+            "80 Level은 이 해명을 “많이 가지라는데, 이상적으로는 다 같이 나눠 쓰자는 말”이라고 요약했습니다. 데이터센터에 모아 쓰는 편이 더 효율적이라는 그의 생각 자체는 바뀌지 않았다는 뜻입니다.",
+            "그러니 이번 말은 철회라기보다 강조점을 옮긴 것에 가깝습니다. ‘여러분 램을 뺏자’가 아니라 ‘램을 더 만들자’ 쪽으로요."
+          ]
+        },
+        {
+          "h": "4. 말과 가격 사이",
+          "p": [
+            "램을 많이 가지라는 말은 반갑지만, 램값은 말로 내려가지 않습니다. 새 메모리 공장이 돌기까지는 몇 년이 걸린다는 분석이 많습니다.",
+            "결국 확인할 곳은 가격표입니다. 저희는 이 말이 언제 가격에 찍히는지 매일 아침 지켜보겠습니다."
+          ]
+        },
+        {
+          "h": "5. 저희 생각",
+          "p": [
+            "‘꽤 끔찍하다’에서 ‘많이 가지세요’까지 한 달 남짓 걸렸습니다. 램값이 같은 속도로 마음을 바꿔 주면 좋겠습니다.",
+            "아래는 오늘 기준 DDR5 가격입니다."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "“I want people to have a lot of RAM”: Sam Altman tries again, on stage",
+      "desc": "The man who called PC RAM “quite terrible” told a Semafor event he wants people to have a lot of RAM. What changed, and what did not.",
+      "lead": "After posts on X and a brief rename to Ram Altman, Sam Altman said it in person: “I want to be clear, I want people to have a lot of RAM.”",
+      "sections": [
+        {
+          "h": "1. What he said",
+          "p": [
+            "Asked about the RAM controversy at a Semafor event in mid-November, Altman said everybody should be able to buy a lot of RAM for their own computer.",
+            "Said on stage rather than in a short post, it got a second wave of coverage. PC Gamer’s headline noted it came weeks after he seemed to say the opposite."
+          ]
+        },
+        {
+          "h": "2. Supply should have grown sooner",
+          "p": [
+            "He also said the industry should have expanded the memory supply chain earlier — close to admitting the shortage did not come out of nowhere.",
+            "Asked how much RAM prices had risen, he gave a rough figure and said he did not know the exact number. As people who write that number down every morning, we felt a little left out."
+          ]
+        },
+        {
+          "h": "3. What did not change",
+          "p": [
+            "80 Level summed it up as: have a lot of RAM, but ideally we should all share it. His view that pooling memory in data centres is more efficient stays.",
+            "So this is less a retraction than a shift of emphasis — from taking your RAM to building more of it."
+          ]
+        },
+        {
+          "h": "4. Between words and prices",
+          "p": [
+            "Being told to have lots of RAM is nice; prices do not fall on words. Many analysts expect new memory capacity to take years.",
+            "The place to check is the price tag. We will watch every morning for the day this shows up there."
+          ]
+        },
+        {
+          "h": "5. Our take",
+          "p": [
+            "It took about a month to go from “quite terrible” to “have a lot”. We would like RAM prices to change their mind at the same speed.",
+            "Below are today’s DDR5 prices."
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "title": "「みんなにメモリをたくさん持ってほしい」：サム・アルトマン、壇上で再び釈明",
+      "desc": "PCのメモリを「かなりひどい」と言ったサム・アルトマン氏が、Semaforのイベントで「人々にメモリをたくさん持ってほしい」と語りました。何が変わり、何が変わらないのか。",
+      "lead": "Xへの投稿と「Ram Altman」への改名を経て、サム・アルトマン氏は今度は壇上で直接語りました。「はっきり言いますが、人々にはメモリをたくさん持ってほしいのです。」",
+      "sections": [
+        {
+          "h": "1. 壇上での発言",
+          "p": [
+            "11月中旬のSemaforのイベントでメモリ発言について問われたアルトマン氏は、誰もが自分のPC用にメモリを十分買えるべきだと答えました。",
+            "短い投稿ではなく壇上での発言だったため、各メディアが改めて報じました。PC Gamerは「数週間前は正反対のことを言っていたようだが」という見出しを付けました。"
+          ]
+        },
+        {
+          "h": "2. 供給はもっと早く増やすべきだった",
+          "p": [
+            "業界はメモリのサプライチェーンをもっと早く拡大すべきだったとも述べました。今の品薄が突然起きたものではないと認めたに近い発言です。",
+            "メモリ価格がどれだけ上がったかを問われると大まかな数字を挙げつつ、正確な値は知らないと付け加えました。毎朝その数字を記録している私たちとしては、少し寂しいところです。"
+          ]
+        },
+        {
+          "h": "3. 変わらないこと",
+          "p": [
+            "80 Levelはこの釈明を「たくさん持てと言いつつ、理想はみんなで共有すること」とまとめました。データセンターに集めた方が効率的だという考え自体は変わっていません。",
+            "撤回というより、強調点を「メモリを取り上げる」から「もっと作る」へ移したと言えます。"
+          ]
+        },
+        {
+          "h": "4. 言葉と価格のあいだ",
+          "p": [
+            "たくさん持てという言葉はうれしいものの、価格は言葉では下がりません。新しいメモリ工場が稼働するまで数年かかるとの分析が多くあります。",
+            "確かめる場所は値札です。この言葉が価格に表れる日を、毎朝見守ります。"
+          ]
+        },
+        {
+          "h": "5. 私たちの考え",
+          "p": [
+            "「かなりひどい」から「たくさん持って」まで約1か月。メモリ価格も同じ速さで考えを変えてくれるとよいのですが。",
+            "以下は本日時点のDDR5価格です。"
+          ]
+        }
+      ]
+    },
+    "de": {
+      "title": "„Ich will, dass die Leute viel RAM haben“: Sam Altman erklärt sich auf der Bühne",
+      "desc": "Der Mann, der RAM in PCs „ziemlich schlimm“ fand, sagte bei einer Semafor-Veranstaltung, er wolle, dass Menschen viel RAM haben. Was sich änderte und was nicht.",
+      "lead": "Nach Posts auf X und einem kurzen Namenswechsel zu Ram Altman sagte Sam Altman es persönlich: „Um es klar zu sagen: Ich will, dass die Leute viel RAM haben.“",
+      "sections": [
+        {
+          "h": "1. Was er sagte",
+          "p": [
+            "Auf einer Semafor-Veranstaltung Mitte November nach der RAM-Debatte gefragt, sagte Altman, jeder solle viel RAM für den eigenen Computer kaufen können.",
+            "Weil er es auf der Bühne und nicht in einem kurzen Post sagte, berichteten viele Medien erneut. PC Gamer merkte an, das komme wenige Wochen nachdem er scheinbar das Gegenteil gesagt habe."
+          ]
+        },
+        {
+          "h": "2. Das Angebot hätte früher wachsen sollen",
+          "p": [
+            "Er sagte auch, die Branche hätte die Speicherlieferkette früher ausbauen sollen – fast ein Eingeständnis, dass die Knappheit nicht aus dem Nichts kam.",
+            "Gefragt, wie stark die RAM-Preise gestiegen seien, nannte er eine grobe Zahl und sagte, die genaue kenne er nicht. Wir, die diese Zahl jeden Morgen notieren, fühlten uns ein wenig übergangen."
+          ]
+        },
+        {
+          "h": "3. Was gleich bleibt",
+          "p": [
+            "80 Level fasste es so zusammen: Habt viel RAM, aber idealerweise teilen wir ihn alle. Seine Ansicht, dass gebündelter Speicher in Rechenzentren effizienter ist, bleibt.",
+            "Also weniger ein Rückzieher als eine Verschiebung: weg vom Wegnehmen, hin zum Mehr-Bauen."
+          ]
+        },
+        {
+          "h": "4. Zwischen Worten und Preisen",
+          "p": [
+            "Schön, dass wir viel RAM haben sollen – Preise sinken aber nicht durch Worte. Viele Analysen rechnen damit, dass neue Speicherkapazität Jahre braucht.",
+            "Prüfen lässt es sich am Preisschild. Wir schauen jeden Morgen, ob es dort ankommt."
+          ]
+        },
+        {
+          "h": "5. Unsere Meinung",
+          "p": [
+            "Von „ziemlich schlimm“ zu „habt viel“ dauerte es etwa einen Monat. Hoffentlich ändern die RAM-Preise ihre Meinung genauso schnell.",
+            "Unten stehen die heutigen DDR5-Preise."
+          ]
+        }
+      ]
+    }
+  },
+  "ram-altman-game": {
+    "updated": "2026-12-04",
+    "sources": [
+      {
+        "name": "TweakTown",
+        "url": "https://www.tweaktown.com/news/114978/ram-altman-is-a-new-browser-game-where-you-play-as-openais-ceo-breaking-into-homes-to-steal-ram/index.html"
+      },
+      {
+        "name": "Notebookcheck",
+        "url": "https://www.notebookcheck.net/RAM-Altman-lets-players-steal-RAM-from-innocent-PCs.1463567.0.html"
+      },
+      {
+        "name": "Stuff",
+        "url": "https://stuff.co.za/2026/12/01/boredom-buster-steal-ram-as-ram-altman-in-this-free-bit-of-browser-based-fun/"
+      }
+    ],
+    "ko": {
+      "title": "이번엔 게임이다: 집집마다 램을 훔치는 ‘RAM Altman’",
+      "desc": "올트먼 패러디 캐릭터로 남의 집 PC에서 램을 훔치는 무료 브라우저 게임 ‘RAM Altman’이 나왔습니다. 어떤 게임인지, 저희 사이트 게임과 무엇이 다른지 소개합니다.",
+      "lead": "램 발언은 밈과 스크립트를 거쳐 결국 게임이 됐습니다. 이번에는 플레이어가 직접 ‘램 올트먼’이 되어 동네를 돌며 램을 훔칩니다.",
+      "sections": [
+        {
+          "h": "1. 어떤 게임인가",
+          "p": [
+            "인디 개발자 CKx Lab이 itch.io에 무료로 올린 ‘RAM Altman’은 올트먼을 패러디한 캐릭터로 교외 주택가를 돌며 집 안 PC의 램을 빼 오는 게임입니다.",
+            "PC와 휴대폰 브라우저에서 바로 할 수 있습니다. Tom's Hardware, TweakTown, Notebookcheck 등 해외 매체와 중국 IT 매체들까지 소개했습니다."
+          ]
+        },
+        {
+          "h": "2. 램 도둑의 하루",
+          "p": [
+            "길을 건너다 차에 치이면 훔친 램을 떨어뜨립니다. 노조를 결성한 고블린들은 애써 모은 램을 가로채 갑니다.",
+            "보도에 따르면 이용약관 동의 화면에 램을 슬쩍 끼워 넣는 장면도 있습니다. 개발자는 생성형 AI를 일부 썼다는 사실도 게임 소개에서 농담처럼 밝혔습니다."
+          ]
+        },
+        {
+          "h": "3. 왜 이렇게 놀림받나",
+          "p": [
+            "개인 PC 램은 5%만 쓰인다는 발언, 반나절 동안의 ‘Ram Altman’ 개명, 매일 사과 메일을 보내는 스크립트까지, 이야기는 계속 이어졌습니다.",
+            "램값이 오른 진짜 이유는 복잡하지만, 사람들은 그 답답함을 한 사람의 얼굴에 붙여 웃어넘기고 있습니다. 게임은 그 흐름의 가장 최근 장면입니다."
+          ]
+        },
+        {
+          "h": "4. 저희 게임은 반대편입니다",
+          "p": [
+            "저희 사이트 첫 화면에도 작은 게임이 있습니다. 다만 그쪽과 반대로, 데이터센터로 실려 가는 램을 눌러서 되찾아 오는 게임입니다.",
+            "저쪽에서 훔치고 이쪽에서 되찾으니, 두 게임을 번갈아 하면 램은 결국 제자리입니다. 가격도 그랬으면 좋겠네요."
+          ]
+        },
+        {
+          "h": "5. 저희 생각",
+          "p": [
+            "게임 속 램은 공짜지만 현실의 램에는 가격표가 붙어 있습니다.",
+            "아래는 오늘 기준 DDR5 가격입니다. 훔치지 말고 비교해서 사세요."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Now it is a game: steal RAM house to house as ‘RAM Altman’",
+      "desc": "A free browser game lets you play an Altman parody breaking into homes to take their RAM. What it is, and how our own little game differs.",
+      "lead": "The RAM remark went from meme to script, and now to a game. This time you are “RAM Altman”, working the neighbourhood for memory.",
+      "sections": [
+        {
+          "h": "1. The game",
+          "p": [
+            "RAM Altman, a free itch.io game from indie developer CKx Lab, has you play an Altman parody sneaking into suburban homes to pull RAM out of their PCs.",
+            "It runs in the browser on PCs and phones, and was picked up by Tom’s Hardware, TweakTown, Notebookcheck and Chinese tech outlets."
+          ]
+        },
+        {
+          "h": "2. A day in the life of a RAM thief",
+          "p": [
+            "Get hit by a car and you drop your haul. Unionised goblins steal the RAM you worked so hard for.",
+            "Reports also mention RAM grabs slipped into a terms-of-service screen. The developer jokes in the description about having used some generative AI."
+          ]
+        },
+        {
+          "h": "3. Why the ribbing continues",
+          "p": [
+            "The 5% remark, half a day as Ram Altman, a script that emails him daily: the story keeps going.",
+            "The real reasons RAM got expensive are complicated, but people are attaching the frustration to one face and laughing it off. The game is the latest scene."
+          ]
+        },
+        {
+          "h": "4. Our game plays the other side",
+          "p": [
+            "Our home page has a small game too, but in reverse: tap the RAM being carted off to the data centre and take it back.",
+            "Steal it there, rescue it here, and the RAM ends up where it started. We wish prices worked like that."
+          ]
+        },
+        {
+          "h": "5. Our take",
+          "p": [
+            "RAM is free in games; in real life it has a price tag.",
+            "Below are today’s DDR5 prices. Compare, do not steal."
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "title": "今度はゲームに：家々からメモリを盗む「RAM Altman」",
+      "desc": "アルトマン氏のパロディキャラで他人の家のPCからメモリを盗む無料ブラウザゲーム「RAM Altman」が登場しました。どんなゲームか、当サイトのゲームとの違いを紹介します。",
+      "lead": "メモリ発言はミーム、スクリプトを経て、ついにゲームになりました。今度はプレイヤー自身が「RAM Altman」になり、街を回ってメモリを盗みます。",
+      "sections": [
+        {
+          "h": "1. どんなゲームか",
+          "p": [
+            "インディー開発者CKx Labがitch.ioで無料公開した「RAM Altman」は、アルトマン氏のパロディキャラとして郊外の住宅に忍び込み、PCからメモリを抜き取るゲームです。",
+            "PCでもスマートフォンでもブラウザですぐ遊べます。Tom's Hardware、TweakTown、Notebookcheckや中国のITメディアも紹介しました。"
+          ]
+        },
+        {
+          "h": "2. メモリ泥棒の一日",
+          "p": [
+            "道で車にはねられると盗んだメモリを落とします。労働組合を結成したゴブリンが、集めたメモリを横取りしていきます。",
+            "報道によれば、利用規約の同意画面にメモリ取得を紛れ込ませる場面もあるそうです。開発者は生成AIを一部使ったことを、説明文で冗談交じりに明かしています。"
+          ]
+        },
+        {
+          "h": "3. なぜいじられ続けるのか",
+          "p": [
+            "「5%しか使われない」発言、半日だけの「Ram Altman」、毎日謝罪メールを送るスクリプト。話は続いてきました。",
+            "メモリ高騰の本当の理由は複雑ですが、人々はその不満を一人の顔に重ねて笑い飛ばしています。ゲームはその最新の一幕です。"
+          ]
+        },
+        {
+          "h": "4. 当サイトのゲームは反対側",
+          "p": [
+            "当サイトのトップにも小さなゲームがあります。ただし逆に、データセンターへ運ばれるメモリをタップして取り返すゲームです。",
+            "あちらで盗み、こちらで取り返せば、メモリは元の場所へ。価格もそうなればいいのですが。"
+          ]
+        },
+        {
+          "h": "5. 私たちの考え",
+          "p": [
+            "ゲームの中のメモリはタダですが、現実のメモリには値札が付いています。",
+            "以下は本日時点のDDR5価格です。盗まずに、比べて買いましょう。"
+          ]
+        }
+      ]
+    },
+    "de": {
+      "title": "Jetzt als Spiel: Als „RAM Altman“ von Haus zu Haus RAM klauen",
+      "desc": "In einem kostenlosen Browserspiel steigt man als Altman-Parodie in Häuser ein und klaut den RAM aus den PCs. Was das Spiel ist und wie sich unser kleines Spiel unterscheidet.",
+      "lead": "Die RAM-Aussage wurde zum Meme, dann zum Skript und jetzt zum Spiel. Diesmal sind Sie selbst „RAM Altman“ und ziehen auf Speicherjagd durch die Nachbarschaft.",
+      "sections": [
+        {
+          "h": "1. Das Spiel",
+          "p": [
+            "RAM Altman, ein kostenloses itch.io-Spiel des Indie-Entwicklers CKx Lab, lässt Sie als Altman-Parodie in Vorstadthäuser schleichen und RAM aus den PCs ziehen.",
+            "Es läuft im Browser auf PC und Smartphone; Tom’s Hardware, TweakTown, Notebookcheck und chinesische Tech-Medien berichteten."
+          ]
+        },
+        {
+          "h": "2. Ein Tag als RAM-Dieb",
+          "p": [
+            "Werden Sie von einem Auto erwischt, verlieren Sie Ihre Beute. Gewerkschaftlich organisierte Kobolde schnappen Ihnen den mühsam gesammelten RAM weg.",
+            "Berichten zufolge wird RAM sogar in einem Nutzungsbedingungen-Dialog abgegriffen. Der Entwickler scherzt in der Beschreibung darüber, teils generative KI genutzt zu haben."
+          ]
+        },
+        {
+          "h": "3. Warum der Spott anhält",
+          "p": [
+            "Die 5-%-Aussage, ein halber Tag als Ram Altman, ein Skript, das ihm täglich Mails schreibt: Die Geschichte geht weiter.",
+            "Die echten Gründe für teuren RAM sind kompliziert, doch viele heften den Frust an ein Gesicht und lachen darüber. Das Spiel ist die jüngste Szene."
+          ]
+        },
+        {
+          "h": "4. Unser Spiel spielt die Gegenseite",
+          "p": [
+            "Auch auf unserer Startseite gibt es ein kleines Spiel – nur umgekehrt: Tippen Sie den RAM an, der ins Rechenzentrum gebracht wird, und holen Sie ihn zurück.",
+            "Dort geklaut, hier gerettet – am Ende liegt der RAM wieder am alten Platz. Schön wäre, wenn Preise auch so funktionierten."
+          ]
+        },
+        {
+          "h": "5. Unsere Meinung",
+          "p": [
+            "Im Spiel ist RAM gratis, im echten Leben hat er ein Preisschild.",
+            "Unten stehen die heutigen DDR5-Preise. Vergleichen statt klauen."
+          ]
+        }
+      ]
+    }
+  },
   "ram-altman-script": {
     "updated": "2026-11-16",
     "sources": [
