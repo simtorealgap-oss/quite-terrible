@@ -14,7 +14,7 @@ CATALOG = {p['id']: p for p in PRODUCTS}
 UTC = dt.timezone.utc
 # Prices are checked once each morning, so a quote stays current for 36 hours, not 24.
 STALE_SECONDS = 36 * 3600
-HOLD_SECONDS = 7 * 24 * 3600  # a blocked source's last prices stay shown, with their date, for a week
+HOLD_SECONDS = 30 * 24 * 3600  # a blocked source's last prices stay shown, with their date, for 30 days
 MARKETS = ('KR', 'US', 'JP', 'DE')
 CURRENCY = {'KR': 'KRW', 'US': 'USD', 'JP': 'JPY', 'DE': 'EUR'}
 CENTS = ('US', 'DE')  # markets whose amounts are stored in cents

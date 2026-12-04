@@ -37,7 +37,7 @@ class Prices(unittest.TestCase):
         self.assertEqual(self.view()['price'],120000)
 
     def test_stale_only_has_no_current_price(self):
-        save_quotes(self.db,[self.quote(observed_at=stamp(self.at-dt.timedelta(days=8)))])  # past the one-week hold
+        save_quotes(self.db,[self.quote(observed_at=stamp(self.at-dt.timedelta(days=31)))])  # past the 30-day hold
         self.assertIsNone(self.view()['price'])
         self.assertEqual(len(self.view()['history']),1)
 
