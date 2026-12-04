@@ -14,7 +14,7 @@ CATALOG = {p['id']: p for p in PRODUCTS}
 UTC = dt.timezone.utc
 # Prices are checked once each morning, so a quote stays current for 36 hours, not 24.
 STALE_SECONDS = 36 * 3600
-HOLD_SECONDS = 30 * 24 * 3600  # a blocked source's last prices stay shown, with their date, for 30 days
+HOLD_SECONDS = 90 * 24 * 3600  # a failed source never blanks the site: its last prices stay shown, dated, for the whole 90-day chart window
 MARKETS = ('KR', 'US', 'JP', 'DE')
 CURRENCY = {'KR': 'KRW', 'US': 'USD', 'JP': 'JPY', 'DE': 'EUR'}
 CENTS = ('US', 'DE')  # markets whose amounts are stored in cents
@@ -152,7 +152,7 @@ def product_view(db, product, market, at=None):
         last = dict(db.execute('''SELECT source='coupang', MAX(observed_at) FROM prices WHERE market=? AND observed_at<=?
             GROUP BY source='coupang' ''', (market, stamp(at))).fetchall())
         comparison = last.get(0)
-        use_coupang = bool(last.get(1)) and (not comparison or (at - parse_time(comparison)).total_seconds() > HOLD_SECONDS)
+        use_coupang = bool(last.get(1)) and (not comparison or (at - parse_time(comparison)).total_seconds() > STALE_SECONDS)
     rows = [dict(r) for r in db.execute(f'''SELECT * FROM prices
         WHERE product_id=? AND market=? AND source{"='coupang'" if use_coupang else "!='coupang'"}
         AND observed_at>=? AND observed_at<=? ORDER BY observed_at,id''', (product['id'], market, stamp(cutoff), stamp(at)))]
