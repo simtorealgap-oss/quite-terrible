@@ -373,7 +373,7 @@ class Coupang(unittest.TestCase):
             kr,us,demo=prices_payload('KR'),prices_payload('US'),prices_payload('KR',demo=True)
         item=next(p for p in kr['products'] if p['id']=='rtx-5080')
         self.assertEqual((item['coupangOffer']['price'],item['coupangOffer']['url']),(2885140,'https://link.coupang.com/re/AFFSDP?itemId=1'))
-        self.assertIsNone(item['price'])  # no Danawa price: the Coupang price is not the site's price
+        self.assertEqual(item['price'],2885140)  # no comparison price at all: Coupang stands in as the Korean price (2026-12-04)
         self.assertTrue(all(p['coupangOffer'] is None for p in us['products']+demo['products']))
         self.assertNotIn('prices:coupang',[r['job'] for r in kr['runs']])
 

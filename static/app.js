@@ -69,7 +69,7 @@ const categoryTag = category => category === 'ram' ? T.catRamShort : T.catGpuSho
 const fullName = p => `${p.brand} ${p.name} · ${p.spec}`;
 const nameOf = p => (boot.lang === 'ko' && p.shortKo) || p.short;
 const productHref = p => `${esc(boot.base || '')}/${boot.lang}/${esc(p.id)}/`;
-const sourceName = source => ({danawa: T.srcDanawa, kakaku: T.srcKakaku, bestbuy: T.srcBestbuy, ebay: T.srcEbay}[source] || T.srcFeed);
+const sourceName = source => ({danawa: T.srcDanawa, kakaku: T.srcKakaku, bestbuy: T.srcBestbuy, ebay: T.srcEbay, coupang: T.coupangShort}[source] || T.srcFeed);
 const bestOffer = p => (p.offers || []).find(o => !o.stale && o.stock !== 'out_of_stock' && o.price);
 const offerSource = o => o ? `${sourceName(o.source)}${o.shops ? ` · ${fmt('sellersN', {n: o.shops})}` : ''}` : '';
 const safeHref = value => {

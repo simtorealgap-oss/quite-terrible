@@ -267,7 +267,7 @@ def product_notes(p, lang, strings, money):
             + ''.join(out) + '</section>')
 
 
-SOURCES = {'danawa': ('srcDanawa', 'danawaGo'), 'kakaku': ('srcKakaku', 'kakakuGo')}
+SOURCES = {'danawa': ('srcDanawa', 'danawaGo'), 'kakaku': ('srcKakaku', 'kakakuGo'), 'coupang': ('coupangShort', 'coupangGo')}
 
 
 def product_static(p, lang, strings, currency='KRW'):

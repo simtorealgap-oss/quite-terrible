@@ -145,9 +145,17 @@ def product_view(db, product, market, at=None):
     cutoff = at - dt.timedelta(days=90)
     # Coupang's own price sits beside the comparison (coupang_offer); it never enters the lowest price,
     # history or stats.
-    rows = [dict(r) for r in db.execute('''SELECT * FROM prices
-        WHERE product_id=? AND market=? AND source!='coupang' AND observed_at>=? AND observed_at<=?
-        ORDER BY observed_at,id''', (product['id'], market, stamp(cutoff), stamp(at)))]
+    # Korea: when Danawa has given nothing for longer than the hold (it blocks the collector's servers),
+    # the Coupang Partners API prices become the Korean price instead.
+    use_coupang = False
+    if market == 'KR':
+        last = dict(db.execute('''SELECT source='coupang', MAX(observed_at) FROM prices WHERE market=? AND observed_at<=?
+            GROUP BY source='coupang' ''', (market, stamp(at))).fetchall())
+        comparison = last.get(0)
+        use_coupang = bool(last.get(1)) and (not comparison or (at - parse_time(comparison)).total_seconds() > HOLD_SECONDS)
+    rows = [dict(r) for r in db.execute(f'''SELECT * FROM prices
+        WHERE product_id=? AND market=? AND source{"='coupang'" if use_coupang else "!='coupang'"}
+        AND observed_at>=? AND observed_at<=? ORDER BY observed_at,id''', (product['id'], market, stamp(cutoff), stamp(at)))]
     latest = {}
     # Each source offer has its own identity; a later sold-out record invalidates its old quote.
     for r in rows:
