@@ -2,10 +2,10 @@ RAM & GPU prices, Dec 13 · lowest new in the US (eBay), 7-day change:
 
 DDR5 32GB  $735  —
 DDR5 16GB  $299  —
-RTX 5070  $849.99  ▼7.5%
-RTX 5080  $1,799.99  —
-RTX 5090  $6,900  ▲1.5%
+RTX 5070  $899.99  —
+RTX 5080  $1,775  —
+RTX 5090  $6,900  —
 
-Prices down. Even Sam is smiling. https://quiteterrible.com/en/
+Sam still has the RAM. https://quiteterrible.com/en/
 
 #DDR5 #RamAltman
