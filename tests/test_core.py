@@ -386,7 +386,7 @@ class Coupang(unittest.TestCase):
         offer={'name':'ASUS PRIME 지포스 RTX 5080 O16G','price':2885140,'url':'https://link.coupang.com/re/AFFSDP?itemId=1',
                'image':'https://ads-partners.coupang.com/image1/a','rocket':True,'free_shipping':False,'observed_at':'2026-11-01T00:05:00+00:00'}
         text=product_static(self.gpu|{'coupangOffer':offer},'ko',strings)
-        for part in ('2,885,140원','로켓배송','11월 1일 9시 쿠팡 파트너스 API로 확인','href="https://link.coupang.com/re/AFFSDP?itemId=1"',strings['coupangDisclosure']):
+        for part in ('2,885,140원','로켓배송','11월 1일 9시 확인','href="https://link.coupang.com/re/AFFSDP?itemId=1"',strings['coupangDisclosure']):
             self.assertIn(part,text)
         plain=product_static(self.gpu|{'coupangOffer':None},'ko',strings)
         self.assertNotIn('원',plain.split('coupang-note')[0].replace(strings['coupangDisclosure'],''))

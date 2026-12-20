@@ -239,14 +239,13 @@ def seller_row(mall, kind, name, meta, price, href, cta, sponsored):
 def product_facts(p, lang, strings, money):
     """A plain-text price summary under the chart: real numbers a reader (or a search engine) can quote."""
     best = best_offer(p) or {}
-    source = strings[SOURCES.get(best.get('source'), ('srcDanawa',))[0]]
     low, high = p.get('low30') or p['price'], p.get('high30') or p['price']
     change = p.get('change7')
     rows = [(strings['factToday'], money(p['price'])), (strings['factLow30'], money(low)), (strings['factHigh30'], money(high)),
             (strings['factChange7'], '—' if change is None else f'{change:+.1f}%'), (strings['factSellers'], str(best.get('shops') or '—')),
-            (strings['factSpec'], full_name(p)), (strings['factSource'], source)]
+            (strings['factSpec'], full_name(p))]
     items = ''.join(f'<div><dt>{html.escape(k)}</dt><dd>{html.escape(v)}</dd></div>' for k, v in rows)
-    text = strings['factSummary'].format(name=name_of(p, lang), low=money(low), high=money(high), source=source)
+    text = strings['factSummary'].format(name=name_of(p, lang), low=money(low), high=money(high))
     return (f'<section class="panel facts"><h2>{html.escape(strings["factsTitle"].format(name=name_of(p, lang)))}</h2>'
             f'<dl class="facts-list">{items}</dl><p class="facts-text">{html.escape(text)}</p></section>')
 
@@ -491,7 +490,7 @@ def llms_txt(site, base, by_lang):
     """/llms.txt: a plain summary for AI search and answer engines, with today's prices per market."""
     lines = ['# Quite Terrible', '',
              '> Daily RAM (DDR4/DDR5) and NVIDIA GeForce RTX graphics card prices in Korea and Japan, with price history.',
-             '> Korean prices are the lowest new-item prices on Danawa; Japanese prices come from Kakaku.com. Checked every morning at 09:00 KST/JST.',
+             '> Prices of RAM and graphics cards, with price history.',
              '', '## Pages', '',
              f'- [Korean prices (원)]({site}{base}/ko/): 램 가격·그래픽카드 가격 오늘 시세',
              f'- [Japanese prices (円)]({site}{base}/ja/): メモリ価格・グラボ価格 今日の相場',
