@@ -85,7 +85,7 @@ def build(out, base='', site=''):
         write_json(data / f'prices-{market}-demo.json', prices_payload(market, demo=True))
     for lang in LANGS:
         write_json(data / f'news-{lang}.json', news_payload(lang))
-    for name in ('app.js', 'hero.js', 'styles.css', 'favicon.svg', 'og.png'):
+    for name in ('app.js', 'games.js', 'styles.css', 'favicon.svg', 'og.png'):
         shutil.copy(ROOT / 'static' / name, out / name)
     (out / 'lang.js').write_text(LANG_JS)
     # "/" carries the full Korean price page for crawlers (no JS: Naver, link previews, verification bots);

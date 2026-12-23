@@ -509,3 +509,43 @@ th[aria-sort="descending"] .th-sort::after { content: " ↓"; }
   .pain small { font-size: 12px; }
   .pain-name { word-break: keep-all; }
 }
+
+/* Guest games */
+#games { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 16px; margin-bottom: 24px; }
+#games > small { grid-column: 1/-1; color: var(--text-2); font-size: 12px; }
+.play-card { --accent: #5741b7; background: linear-gradient(115deg,#f4f1ff,#fcfbff); border: 1px solid #e2dcf8; border-radius: 16px; padding: 20px 22px; min-width: 0; font-variant-numeric: tabular-nums; }
+.play-card.trade { --accent: #086650; background: linear-gradient(115deg,#eaf8f3,#f8fdfa); border-color: #cce7dd; }
+.play-card header, .play-line { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+.play-card header { justify-content: space-between; color: var(--accent); }
+.play-card h2 { font-size: 20px; margin: 0; letter-spacing: -.04em; }
+.play-card header span { font-size: 13px; font-weight: 650; }
+.play-line { margin: 12px 0; min-height: 40px; font-size: 15px; }
+.play-line strong { font-size: 26px; letter-spacing: -.04em; }
+.play-buttons, .play-order { display: grid; gap: 8px; grid-template-columns: repeat(3,1fr); }
+.play-order { grid-template-columns: minmax(0,1fr) auto auto; }
+.play-card button, .play-card select { border-radius: 9px; min-width: 0; min-height: 44px; border: 1px solid #0002; background: white; font-size: 14px; padding: 0 12px; font-weight: 650; }
+.play-card select { text-overflow: ellipsis; width: 100%; }
+.play-card button { color: var(--accent); }
+.play-card [data-pick=up] { color: #bd342a; }
+.play-card [data-pick=down] { color: #2056be; }
+.play-card button:disabled { opacity: .48; cursor: default; }
+.play-card button:enabled:hover, .play-card button[aria-pressed=true], .play-card [data-trade=buy] { color: white; background: var(--accent); opacity: 1; }
+.play-card [data-trade=buy]:disabled { opacity: .48; }
+.play-card button:enabled:active { transform: translateY(1px); }
+.play-info, .play-card details { font-size: 13px; color: var(--text-2); line-height: 1.6; margin-top: 10px; word-break: keep-all; }
+.play-card summary, .play-result { cursor: pointer; color: var(--accent); font-weight: 650; }
+.play-card details { margin-top: 4px; }
+.play-result { cursor: default; margin-top: 6px; }
+.play-card hr { border: 0; border-top: 1px solid var(--line-2); }
+@media (max-width: 1050px) {
+  .play-order { grid-template-columns: 1fr 1fr; }
+  .play-order select { grid-column: 1/-1; }
+}
+@media (max-width: 780px) {
+  #games { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .play-card { padding: 16px; }
+  .play-card h2 { font-size: 18px; }
+  .play-card button { padding: 0 5px; }
+  .play-line { margin: 8px 0; gap: 4px 10px; }
+  .play-line strong { font-size: 22px; }
+}

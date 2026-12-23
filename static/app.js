@@ -378,13 +378,14 @@ async function loadPrices() {
   try {
     const data = await fetchPrices();
     if (id !== priceRequest) return;
+    document.dispatchEvent(new CustomEvent('qt:prices', {detail: data}));
     if (!data.demo) data.products = data.products.filter(p => p.price != null);  // no price here: not shown at all
     state.prices = data;
     $('#table-msg').hidden = true;
     renderPrices();
-    document.dispatchEvent(new CustomEvent('qt:prices', {detail: data}));  // the hero game shows today's price
   } catch {
     if (id !== priceRequest) return;
+    $('#games').hidden = true;
     $('#ram-pain').hidden = true;
     $('#price-status').dataset.state = 'error';
     $('#price-status-text').textContent = T.loadError;

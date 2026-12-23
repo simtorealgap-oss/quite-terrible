@@ -11,8 +11,7 @@
       [
         "브라우저에 저장하는 정보",
         [
-          "상단 게임에서 내가 구한 램 개수는 방문자 브라우저의 로컬 저장소(localStorage)에만 저장되며 서버로 보내지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 삭제됩니다.",
-          "전세계 사람들이 구한 램 합계는 익명 카운터 서비스(abacus.jasoncameron.dev)에 숫자만 더하는 방식으로 기록합니다. 이 과정에서 개인을 식별할 수 있는 정보는 보내지 않습니다."
+          "가격 예측과 모의투자 잔액·보유 종목·거래 기록 · 회원가입 없이 이 브라우저에만 저장됩니다. 사이트 데이터를 지우면 기록도 사라집니다."
         ]
       ],
       [
@@ -55,8 +54,7 @@
       [
         "What your browser keeps",
         [
-          "The number of RAM sticks you rescue in the game at the top is kept only in your browser's local storage and is never sent to us. Clearing site data in your browser removes it.",
-          "The worldwide total is kept by an anonymous counter service (abacus.jasoncameron.dev) that only adds to a number. No information that identifies you is sent."
+          "Price predictions, simulated balances, holdings and trades. · No account needed. Saved only in this browser. Clearing site data erases your progress."
         ]
       ],
       [
@@ -99,8 +97,7 @@
       [
         "ブラウザに保存される情報",
         [
-          "上部のゲームで救出したメモリの数は、訪問者のブラウザのローカルストレージにのみ保存され、サーバーには送信されません。ブラウザでサイトデータを削除すると消去されます。",
-          "世界の合計数は匿名カウンターサービス（abacus.jasoncameron.dev）で数値を加算するだけで記録しており、個人を特定できる情報は送信しません。"
+          "価格予想、模擬投資の残高、保有銘柄、取引記録。 · 登録不要。このブラウザだけに保存され、サイトデータを消すと記録も消えます。"
         ]
       ],
       [
@@ -143,8 +140,7 @@
       [
         "Was dein Browser speichert",
         [
-          "Die Zahl der RAM-Riegel, die du im Spiel oben auf der Seite rettest, wird ausschließlich im lokalen Speicher (Local Storage) deines Browsers abgelegt und nie an uns übermittelt. Wenn du die Websitedaten in deinem Browser löschst, wird sie entfernt.",
-          "Die weltweite Gesamtzahl führt ein anonymer Zählerdienst (abacus.jasoncameron.dev), der lediglich eine Zahl hochzählt. Dabei werden keine Informationen übermittelt, die dich identifizieren."
+          "Preistipps, Spielgeld, Bestände und Transaktionen. · Ohne Anmeldung. Nur in diesem Browser gespeichert. Beim Löschen der Websitedaten geht der Spielstand verloren."
         ]
       ],
       [

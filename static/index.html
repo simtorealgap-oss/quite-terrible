@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="{{base}}/styles.css?v={{v}}">
   <script type="application/json" id="boot">{{boot}}</script>
+  <!--page:prices--><script src="{{base}}/games.js?v={{v}}" defer></script><!--/page:prices-->
   <script src="{{base}}/app.js?v={{v}}" defer></script>
-  <script src="{{base}}/hero.js?v={{v}}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">{{skip}}</a>
@@ -48,18 +48,9 @@
       </nav>
     </div>
   </header>
-  <!--page:prices--><section class="hero" id="hero" aria-labelledby="hero-title" {{pricesHidden}}>
-    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-    <div class="wrap hero-content" id="hero-content">
-      <div class="hero-head">
-        <h2 class="hero-title" id="hero-title"><span>{{heroLine1}}</span><span class="hero-accent">{{heroLine2}}</span></h2>
-        <p class="hero-source">— {{heroSource}} · <a href="{{quipUrl}}" target="_blank" rel="noopener noreferrer">{{readArticle}} ↗</a></p>
-      </div>
-    </div>
-  </section>
-<!--/page:prices-->
   <main id="main" class="wrap">
 <!--page:prices-->    <section id="prices" class="page page-prices" {{pricesHidden}}>
+      <section id="games" hidden></section>
       <div class="page-head">
         <div class="page-title">
           <h1>{{pricesHeading}}</h1>

@@ -112,7 +112,7 @@ AD_HOSTS = ('https://pagead2.googlesyndication.com https://*.googlesyndication.c
 
 def csp(ads):
     """Content Security Policy; with ads on, Google's ad hosts are allowed for scripts, frames and images."""
-    policy = "default-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; script-src 'self'; img-src 'self' data: https://thumb.wikimedia.org https://upload.wikimedia.org https://*.coupang.com https://*.coupangcdn.com; connect-src 'self' https://abacus.jasoncameron.dev; frame-src 'none'; base-uri 'none'"
+    policy = "default-src 'self'; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; script-src 'self'; img-src 'self' data: https://thumb.wikimedia.org https://upload.wikimedia.org https://*.coupang.com https://*.coupangcdn.com; connect-src 'self'; frame-src 'none'; base-uri 'none'"
     if not ads:
         return policy
     policy = policy.replace("script-src 'self'", "script-src 'self' " + AD_HOSTS)
@@ -133,7 +133,7 @@ def asset_version():
     """Short hash of the scripts and styles, added to their URLs so browsers fetch new versions at once
     (GitHub Pages lets browsers cache files for 10 minutes)."""
     digest = hashlib.sha256()
-    for name in ('app.js', 'hero.js', 'styles.css'):
+    for name in ('app.js', 'games.js', 'styles.css'):
         digest.update((ROOT / 'static' / name).read_bytes())
     return digest.hexdigest()[:10]
 
@@ -296,7 +296,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         # Explicit static allowlist: never serve .env, config, SQLite, tests or Python source.
         name = path.removeprefix('/')
-        if name not in ('app.js', 'hero.js', 'styles.css', 'favicon.svg', 'og.png'):
+        if name not in ('app.js', 'games.js', 'styles.css', 'favicon.svg', 'og.png'):
             self.send(404, b'Not found', 'text/plain')
             return
         self.send(200, (ROOT / 'static' / name).read_bytes(), mimetypes.guess_type(name)[0] or 'application/octet-stream')
