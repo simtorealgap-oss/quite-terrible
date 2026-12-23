@@ -88,7 +88,7 @@ def build(out, base='', site=''):
         write_json(data / f'prices-{market}-demo.json', prices_payload(market, demo=True))
     for lang in LANGS:
         write_json(data / f'news-{lang}.json', news_payload(lang))
-    for name in ('app.js', 'games.js', 'world.js', 'flight.png', 'trader.png', 'world.png', 'styles.css', 'favicon.svg', 'og.png'):
+    for name in ('app.js', 'games.js', 'share.js', 'world.js', 'flight.png', 'trader.png', 'world.png', 'styles.css', 'favicon.svg', 'og.png'):
         shutil.copy(ROOT / 'static' / name, out / name)
     (out / 'lang.js').write_text(LANG_JS)
     # "/" carries the full Korean price page for crawlers (no JS: Naver, link previews, verification bots);
@@ -102,6 +102,17 @@ def build(out, base='', site=''):
         (out / 'sitemap.xml').write_text(sitemap(site, base, products, langs=LANGS, available=priced))
         (out / 'robots.txt').write_text(robots(site, base))
         (out / 'llms.txt').write_text(llms_txt(site, base, by_lang))
+    packs = sorted((ROOT / 'x-posts/promo').glob('????-??-??/index.json'))
+    if packs:
+        pack = packs[-1]
+        featured = json.loads(pack.read_text())['featured']
+        dest = out / 'promo'
+        dest.mkdir(exist_ok=True)
+        shutil.copy(pack, dest / 'index.json')
+        for suffix in ('.png', '.txt'):
+            shutil.copy(pack.parent / (featured + suffix), dest / ('featured' + suffix))
+        shutil.copy(ROOT / 'static/promo.html', dest / 'index.html')
+
     # Ad network seller file, at the domain root: config/ads.txt if present, else AdSense's line from ADSENSE_CLIENT.
     ads = ROOT / 'config/ads.txt'
     if ads.exists():

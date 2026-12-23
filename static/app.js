@@ -273,6 +273,13 @@ function renderPain() {
   const eyes = level === 4 ? 'M6 3h1v1H6zm1 1h1v1H7zM6 5h1v1H6zM17 3h1v1h-1zm-1 1h1v1h-1zm1 1h1v1h-1z'
     : level === 0 ? 'M5 5V3h3v2H7V4H6v1zm11 0V3h3v2h-1V4h-1v1z' : 'M6 3h2v3H6zm10 0h2v3h-2z';
   box.dataset.level = level;
+  if (!box.parentNode.querySelector('[data-share]')) box.insertAdjacentHTML('afterend',shareCard.button('pain'));
+  shareCard.bind(box.parentNode,'pain',()=>({
+    title:T.painTitle, art:'pain', market:state.market, value:data.score+' / 100',
+    score:data.score, sub:T.painLevels[level], note:T.painLines[level],
+    rows:[[T.painTitle,fmt('painCount',{n:data.count,date:when(data.observed_at,false)})]],
+    date:data.observed_at
+  }));
   box.querySelector('summary').innerHTML = `
     <svg class="pain-chip" aria-hidden="true" viewBox="0 0 24 14" shape-rendering="crispEdges">
       <path fill="#292531" d="M1 0h22v1h1v10h-1v1h-1v2H2v-2H1v-1H0V1h1Z"/>

@@ -1,24 +1,8 @@
-"""Daily price card for X (@quiteterribleHQ): draw a PNG from today's US prices and post it.
-
-python tools/xpost.py --card out.png --archive x-posts   # draw the card, keep <date>.png/.txt
-python tools/xpost.py --post                  # draw and post (needs X_API_KEY, X_API_SECRET,
-                                              # X_ACCESS_TOKEN, X_ACCESS_SECRET; OAuth 1.0a user context)
-Posts only to our own account. It never reads, replies to or follows anyone.
-"""
+"""Generate local price cards for manual sharing."""
 import argparse
-import base64
 import datetime as dt
-import hashlib
-import hmac
-import json
-import os
 import re
-import secrets
 import sys
-import time
-import urllib.parse
-import urllib.request
-import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,8 +13,6 @@ from server import prices_payload  # noqa: E402
 PICKS = ('crucial-ddr5-32', 'samsung-ddr5-32', 'samsung-ddr5-16', 'rtx-5070', 'rtx-5080', 'rtx-5090')
 SITE = 'https://quiteterrible.com/en/'
 HASHTAGS = '#DDR5 #RamAltman'  # X favours one or two; more looks like spam
-MEDIA_UPLOAD = 'https://api.x.com/2/media/upload'
-CREATE_POST = 'https://api.x.com/2/tweets'
 
 
 def rows(market='US'):
@@ -230,43 +212,9 @@ def pixel_boss(scale, face='smirk'):
     return canvas.resize((canvas.width * scale, canvas.height * scale), Image.NEAREST)
 
 
-def oauth_header(method, url, keys):
-    """OAuth 1.0a header (HMAC-SHA1). Multipart and JSON bodies are not part of the signature."""
-    oauth = {'oauth_consumer_key': keys['X_API_KEY'], 'oauth_nonce': secrets.token_hex(16),
-             'oauth_signature_method': 'HMAC-SHA1', 'oauth_timestamp': str(int(time.time())),
-             'oauth_token': keys['X_ACCESS_TOKEN'], 'oauth_version': '1.0'}
-    quote = lambda s: urllib.parse.quote(str(s), safe='~')
-    params = '&'.join(f'{quote(k)}={quote(v)}' for k, v in sorted(oauth.items()))
-    base = '&'.join([method, quote(url), quote(params)])
-    key = f"{quote(keys['X_API_SECRET'])}&{quote(keys['X_ACCESS_SECRET'])}"
-    oauth['oauth_signature'] = base64.b64encode(hmac.new(key.encode(), base.encode(), hashlib.sha1).digest()).decode()
-    return 'OAuth ' + ', '.join(f'{quote(k)}="{quote(v)}"' for k, v in sorted(oauth.items()))
-
-
-def request(url, keys, data, content_type):
-    req = urllib.request.Request(url, data=data, method='POST', headers={
-        'Authorization': oauth_header('POST', url, keys), 'Content-Type': content_type})
-    try:
-        with urllib.request.urlopen(req, timeout=60) as response:
-            return json.loads(response.read() or b'{}')
-    except urllib.error.HTTPError as exc:
-        # Show X's error text (never our keys) so a failed post is easy to diagnose.
-        raise SystemExit(f'X API {exc.code}: {exc.read()[:500].decode("utf-8", "replace")}')
-
-
-def upload(path, keys):
-    boundary = uuid.uuid4().hex
-    body = (f'--{boundary}\r\nContent-Disposition: form-data; name="media_category"\r\n\r\ntweet_image\r\n'
-            f'--{boundary}\r\nContent-Disposition: form-data; name="media"; filename="card.png"\r\n'
-            f'Content-Type: image/png\r\n\r\n').encode() + Path(path).read_bytes() + f'\r\n--{boundary}--\r\n'.encode()
-    data = request(MEDIA_UPLOAD, keys, body, f'multipart/form-data; boundary={boundary}')
-    return (data.get('data') or {}).get('id') or data.get('media_id_string')
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--card', type=Path, default=ROOT / 'build-x-card.png')
-    parser.add_argument('--post', action='store_true')
     parser.add_argument('--archive', type=Path, help='also keep <date>.png and <date>.txt in this folder (one per day)')
     parser.add_argument('--sam', action='store_true', help='also make sam-<date>.png/.txt when there is Sam Altman memory news')
     parser.add_argument('--headline', help='Sam watch: use this headline instead of the collected news')
@@ -303,17 +251,6 @@ def main():
         args.archive.mkdir(parents=True, exist_ok=True)
         shutil.copy(args.card, args.archive / f'{day:%Y-%m-%d}.png')
         (args.archive / f'{day:%Y-%m-%d}.txt').write_text(text + '\n')
-
-    if not args.post:
-        return
-    keys = {k: os.getenv(k, '') for k in ('X_API_KEY', 'X_API_SECRET', 'X_ACCESS_TOKEN', 'X_ACCESS_SECRET')}
-    if not all(keys.values()):
-        print('X keys are not set; skipped posting.')
-        return
-    media = upload(args.card, keys)
-    result = request(CREATE_POST, keys, json.dumps({'text': text, 'media': {'media_ids': [media]}}).encode(), 'application/json')
-    print('posted', (result.get('data') or {}).get('id'))
-
 
 if __name__ == '__main__':
     main()

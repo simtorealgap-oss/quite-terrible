@@ -31,7 +31,7 @@
     const dateTime = t => new Date(t).toLocaleString(locale, {
       year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:zone
     });
-    const historyButton = mode => `<button class="records" data-history="${mode}" aria-haspopup="dialog">${esc(ui.details)} <span aria-hidden="true">↗</span></button>`;
+    const historyButton = mode => `<div class="play-links"><button class="records" data-history="${mode}" aria-haspopup="dialog">${esc(ui.details)} <span aria-hidden="true">↗</span></button>${shareCard.button(mode)}</div>`;
     function showLedger(mode, g, positions, total, mark) {
       const trading = mode === 'trade';
       const forecasts = g.pending ? [g.pending,...g.predictions] : g.predictions;
@@ -150,6 +150,23 @@
             ${historyButton("trade")}</div>
           </article>
           <small>${esc(text.saved)}</small>`;
+        if (!result && !bet && !target) root.querySelector('[data-share="forecast"]').hidden = true;
+        shareCard.bind(root, 'forecast', () => ({
+          title: result ? T.sharing.result : text.guess, art:'flight', market,
+          value: result ? text[result.result] : bet ? text[bet.pick] : name,
+          sub: result ? result.name : bet ? bet.name : text.guess,
+          rows: result ? [[ui.picked, text[result.pick]], [when(result.time,false),cash(result.price)],
+            [ui.actual, result.end == null ? '—' : cash(result.end)], [ui.picks, say('score',g)]]
+            : [[ui.picked,bet ? text[bet.pick] : '—'], [name, cash(bet?.price ?? units(target))], [ui.picks,say('score',g)]],
+          date:result?.endAt || bet?.time || target?.observed_at,
+          note: result ? text.guess : ui.predicted
+        }));
+        shareCard.bind(root, 'trade', () => ({
+          title:text.trader, art:'trader', market,
+          value: ((total-start)>0?'+':'')+((total-start)/start*100).toFixed(2)+'%',
+          sub:text.gain, rows:[[text.assets,cash(total)],[ui.profit,cash(total-start)],[text.book,String(positions.length)]],
+          note:T.sharing.simulation, date:Date.now()
+        }));
         for (const button of root.querySelectorAll('[data-history]')) {
           button.onclick = () => showLedger(button.dataset.history,g,positions,total,mark);
         }
@@ -167,7 +184,7 @@
     }
     root.onclick = e => {
       const b = e.target.closest('button');
-      if (!b || b.disabled || b.dataset.history) return;
+      if (!b || b.disabled || b.dataset.history || b.dataset.share) return;
       const action = b.dataset.trade;
       play(action || 'pick', b.dataset.pick);
       if (action) root.querySelector('button[data-trade="'+action+'"]:enabled')?.focus({preventScroll:true});

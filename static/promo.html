@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Daily card · Quite Terrible</title>
+<style>
+body{margin:32px auto;padding:0 18px;max-width:560px;background:#101829;color:white;font:17px/1.5 system-ui}
+img{display:block;width:100%;border-radius:12px}p{white-space:pre-wrap;overflow-wrap:anywhere}
+button,a{font:inherit;color:#82edc4}button{border:0;padding:9px 14px;background:#82edc4;color:#101829;border-radius:7px;cursor:pointer;margin:12px 8px 0 0}
+</style>
+<main>
+<img src="featured.png" alt="Quite Terrible daily price card">
+<button id="copy">Copy image</button><a download href="featured.png">Save PNG</a>
+<p id="caption"></p><a href="featured.txt">Open caption</a>
+</main>
+<script>
+const copy = document.querySelector('#copy');
+fetch('featured.txt').then(r=>r.text()).then(t=>document.querySelector('#caption').textContent=t);
+copy.onclick=async()=>{
+  try {
+    const png = fetch('featured.png').then(r=>r.blob());
+    await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);
+    copy.textContent='Image copied';
+  } catch { copy.textContent='Use Save PNG'; }
+};
+</script>
+</html>

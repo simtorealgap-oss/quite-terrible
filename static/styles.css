@@ -613,3 +613,31 @@ th[aria-sort="descending"] .th-sort::after { content: " ↓"; }
   #ledger .play-art h2 { font-size:19px; }
   .ledger-totals b { font-size:15px; }
 }
+
+/* Visitor-made cards */
+.play-links { display:flex; align-items:center; gap:12px; border-top:1px dashed #c6cad1; padding-top:8px; margin-top:auto; }
+.play-links .records { flex:1; border:0; padding:0; margin:0; }
+.play-links .records span { float:none; }
+[data-share], .play-card button[data-share]:not(.records) { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:34px; padding:5px 11px; border-radius:5px; border:1px solid #acb7c7; color:inherit; font-size:13px; font-weight:700; background:transparent; box-shadow:none; white-space:nowrap; }
+[data-share]:hover { background:#ffffff20; }
+.pain-panel { position:relative; }
+.pain-panel:has([hidden]) { display:none; }
+.pain-panel summary { padding-right:128px; }
+.pain-panel [data-share] { position:absolute; top:24px; right:18px; color:white; }
+#share-preview { padding:16px; width:min(520px,95vw); max-height:94dvh; border:0; border-radius:12px; color:#121e34; }
+#share-preview::backdrop { background:#08152aba; }
+#share-preview header, .share-options { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+#share-preview header button { border:0; background:none; font-size:26px; }
+#share-preview canvas { display:block; width:min(100%,58dvh); margin:10px auto 14px; }
+.share-options > * { flex:1 0 auto; color:#182137; border-radius:6px; border:1px solid #a7b2bd; padding:10px; background:white; text-align:center; font-size:14px; font-weight:650; text-decoration:none; }
+.share-options > :first-child { background:#182137; color:white; }
+#share-preview small { display:block; margin-top:10px; overflow-wrap:anywhere; }
+@media (max-width:900px) {
+  .pain-panel summary { padding:14px; padding-bottom:54px; }
+  .pain-panel [data-share] { top:auto; bottom:10px; right:14px; }
+  .pain-panel details[open] { padding-bottom:48px; }
+  .pain-panel details[open] summary { padding-bottom:14px; }
+  #world header { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  #world h2 { grid-column:1; }
+  #world [data-share] { grid-area:1/2; }
+}

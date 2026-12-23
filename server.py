@@ -134,7 +134,7 @@ def asset_version():
     """Short hash of the scripts and styles, added to their URLs so browsers fetch new versions at once
     (GitHub Pages lets browsers cache files for 10 minutes)."""
     digest = hashlib.sha256()
-    for name in ('app.js', 'games.js', 'world.js', 'flight.png', 'trader.png', 'world.png', 'styles.css'):
+    for name in ('app.js', 'games.js', 'share.js', 'world.js', 'flight.png', 'trader.png', 'world.png', 'styles.css'):
         digest.update((ROOT / 'static' / name).read_bytes())
     return digest.hexdigest()[:10]
 
@@ -300,7 +300,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         # Explicit static allowlist: never serve .env, config, SQLite, tests or Python source.
         name = path.removeprefix('/')
-        if name not in ('app.js', 'games.js', 'world.js', 'flight.png', 'trader.png', 'world.png', 'styles.css', 'favicon.svg', 'og.png'):
+        if name not in ('app.js', 'games.js', 'share.js', 'world.js', 'flight.png', 'trader.png', 'world.png', 'styles.css', 'favicon.svg', 'og.png'):
             self.send(404, b'Not found', 'text/plain')
             return
         self.send(200, (ROOT / 'static' / name).read_bytes(), mimetypes.guess_type(name)[0] or 'application/octet-stream')

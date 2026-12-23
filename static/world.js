@@ -19,10 +19,13 @@ document.addEventListener('qt:prices', async ({detail}) => {
     models.sort((a,b) => count(b)-count(a));
     box.innerHTML = `<header><h2>${esc(ui.map)}</h2>
       <select aria-label="${esc(ui.map)}">${models.map(p=>`<option value="${esc(p.id)}">${esc(nameOf(p))}</option>`).join('')}</select>
-      <select aria-label="${esc(ui.convert)}">${markets.map(m=>`<option ${m===detail.market?'selected':''}>${CURRENCY[m]}</option>`).join('')}</select></header>
+      <select aria-label="${esc(ui.convert)}">${markets.map(m=>`<option ${m===detail.market?'selected':''}>${CURRENCY[m]}</option>`).join('')}</select>${shareCard.button('world')}</header>
       <div class="atlas"><div class="earth"></div><div class="rank"></div></div>
       <footer><span></span><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html" target="_blank" rel="noopener noreferrer">ECB · ${esc(ui.fx)} · ${esc(fx.date)} ↗</a></footer>`;
     const [model,units] = box.querySelectorAll('select');
+    const params = new URLSearchParams(location.search);
+    if (models.some(p => p.id === params.get('ram'))) model.value = params.get('ram');
+    if (Object.values(CURRENCY).includes(params.get('currency'))) units.value = params.get('currency');
     let focus = null;
     function highlight(m) {
       focus = m;
@@ -46,6 +49,14 @@ document.addEventListener('qt:prices', async ({detail}) => {
         <span>${esc(country(m))}<small>${q ? esc(sourceName(q.source))+' · '+esc(when(q.at,false)) : esc(ui.unavailable)}</small></span>
         <span>${value==null ? '—' : format(value,units.value)}<small>${q && !fresh(q) ? esc(ui.old)+' ' : ''}${local}</small></span></button>`).join('');
       box.querySelector('footer span').textContent = ui.note+' '+(valid ? ui.hint : ui.expired);
+      const compared = rows.filter(r => r.value != null);
+      box.querySelector('[data-share="world"]').hidden = compared.length < 2;
+      shareCard.bind(box,'world',()=>({
+        title:ui.map, art:'world', market:units.value, value:nameOf(p), sub:'ECB · '+fx.date,
+        rows:compared.map(r=>[country(r.m)+' · '+r.local,format(r.value,units.value)]),
+        note:T.sharing.note, date:Math.max(...compared.map(r=>Date.parse(r.q.at))),
+        query:{ram:p.id,currency:units.value}
+      }));
       highlight(focus || rows[0].m);
     }
     box.onclick = e => {
