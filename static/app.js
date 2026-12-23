@@ -264,6 +264,31 @@ function rowHtml(p) {
   </tr>`;
 }
 
+function renderPain() {
+  const box = $('#ram-pain'), data = state.prices.ramPain;
+  box.hidden = !data || Date.now() - Date.parse(data.observed_at) > 36 * 3600000;
+  if (box.hidden) return;
+  const level = Math.min(4, Math.floor(data.score / 20));
+  const mouths = ['M8 7v1h2v1h4V8h2V7', 'M9 8v1h6V8', 'M9 8h6', 'M9 9V8h6v1', 'M9 9V7h6v2Z'];
+  const eyes = level === 4 ? 'M6 3h1v1H6zm1 1h1v1H7zM6 5h1v1H6zM17 3h1v1h-1zm-1 1h1v1h-1zm1 1h1v1h-1z'
+    : level === 0 ? 'M5 5V3h3v2H7V4H6v1zm11 0V3h3v2h-1V4h-1v1z' : 'M6 3h2v3H6zm10 0h2v3h-2z';
+  box.dataset.level = level;
+  box.querySelector('summary').innerHTML = `
+    <svg class="pain-chip" aria-hidden="true" viewBox="0 0 24 14" shape-rendering="crispEdges">
+      <path fill="#292531" d="M1 0h22v1h1v10h-1v1h-1v2H2v-2H1v-1H0V1h1Z"/>
+      <path fill="var(--tone)" d="M1 1h22v10H1z"/>
+      <path fill="white" opacity=".43" d="M1 1h22v1H1zM2 2h20v8H2z"/>
+      <path stroke="#ffd255" stroke-dasharray="1 1" d="M3 12.5h8m2 0h8"/>
+      <path fill="#292531" d="${eyes}"/><path fill="none" stroke="#292531" d="${mouths[level]}"/>
+      ${level >= 3 ? '<path fill="#3084e1" d="M5 6h2v3H5zm12 0h2v3h-2z"/>' : ''}
+    </svg>
+    <span class="pain-name"><strong>${esc(T.painTitle)}</strong><small>${esc(fmt('painCount', {n: data.count, date: when(data.observed_at, false)}))}</small></span>
+    <span class="pain-score">${data.score}<small> / 100</small></span>
+    <span class="pain-track" aria-hidden="true"><svg width="100%" height="100%"><rect width="${data.score}%" height="100%" fill="var(--tone)"/></svg></span>
+    <span class="pain-mood"><strong>${esc(T.painLevels[level])}</strong><small>${esc(T.painLines[level])}</small></span>
+    <span class="pain-more" aria-hidden="true"></span>`;
+}
+
 function renderStatus() {
   const data = state.prices;
   const priced = data.products.filter(p => p.price != null).length;
@@ -325,6 +350,7 @@ function renderTable() {
 function renderPrices() {
   charts.clear();
   renderStatus();
+  renderPain();
   renderCards();
   renderMakers();
   renderTable();
@@ -359,6 +385,7 @@ async function loadPrices() {
     document.dispatchEvent(new CustomEvent('qt:prices', {detail: data}));  // the hero game shows today's price
   } catch {
     if (id !== priceRequest) return;
+    $('#ram-pain').hidden = true;
     $('#price-status').dataset.state = 'error';
     $('#price-status-text').textContent = T.loadError;
     $('#spotlight').innerHTML = '';

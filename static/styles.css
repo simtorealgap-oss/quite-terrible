@@ -478,3 +478,34 @@ th[aria-sort="descending"] .th-sort::after { content: " ↓"; }
 .notes p:last-child { margin-bottom: 4px; }
 .notes { margin-top: 16px; padding: 16px 18px 8px; }
 .notes h2 { margin: 0 0 10px; font-size: 16px; }
+
+/* Daily RAM index */
+.pain { --tone: #24a87a; margin-bottom: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--tone) 7%, white); }
+.pain[data-level="1"] { --tone: #84ac3a; }
+.pain[data-level="2"] { --tone: #e7ab21; }
+.pain[data-level="3"] { --tone: #ee8035; }
+.pain[data-level="4"] { --tone: #e8483c; }
+.pain summary { display: grid; grid-template-columns: 60px auto auto 1fr auto 12px; gap: 20px; align-items: center; padding: 16px 22px; list-style: none; cursor: pointer; }
+.pain summary::-webkit-details-marker { display: none; }
+.pain-chip { width: 100%; }
+.pain strong, .pain small { display: block; }
+.pain strong { font-size: 16px; font-weight: 750; }
+.pain small { font-size: 13px; color: var(--text-2); }
+.pain-score { font-size: 34px; font-weight: 850; letter-spacing: -.04em; white-space: nowrap; }
+.pain-score small { display: inline; font-weight: 600; letter-spacing: 0; }
+.pain-track { display: block; height: 16px; background: #dedcd8; mask: repeating-linear-gradient(to right, black 0 calc(5% - 3px), transparent calc(5% - 3px) 5%); }
+.pain-track svg { display: block; }
+.pain-more { width: 9px; height: 9px; border: solid var(--text-2); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.pain[open] .pain-more { transform: rotate(225deg); }
+.pain p { margin: 0 22px; padding: 12px 0 16px; border-top: 1px solid var(--line-2); font-size: 14px; color: var(--text-2); line-height: 1.65; word-break: keep-all; }
+@media (max-width: 800px) {
+  .pain summary { grid-template-columns: 44px 1fr auto 10px; gap: 10px; padding: 14px; }
+  .pain-track, .pain-mood { grid-column: 1 / -1; }
+  .pain-track { height: 10px; }
+  .pain-more { grid-area: 1 / 4; }
+  .pain-score { font-size: 26px; }
+  .pain strong { font-size: 14px; }
+  .pain-mood strong, .pain-mood small { display: inline; margin-right: 6px; }
+  .pain small { font-size: 12px; }
+  .pain-name { word-break: keep-all; }
+}

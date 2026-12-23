@@ -1,5 +1,10 @@
 {
   "ko": {
+    "painTitle": "오늘의 램 고통 지수",
+    "painCount": "{date} · 램 {n}종",
+    "painLevels": ["평온", "살짝 따끔", "고민 시작", "상당한 고통", "극심한 고통"],
+    "painLines": ["지갑이 모처럼 웃습니다.", "장바구니에 슬쩍 담아 봅니다.", "32GB와 16GB 사이에서 흔들립니다.", "일단 브라우저 탭부터 닫습니다.", "오늘도 업그레이드를 미뤘습니다."],
+    "painMethod": "최근 90일간 각 램의 최저 판매가를 0점, 최고 판매가를 100점으로 두고 현재 가격의 위치를 평균냅니다. 가격이 일정하면 50점입니다. 최근 36시간 안에 가격을 확인했고 7일 이상 기록이 있는 제품만 반영합니다. 한국은 과거 다나와 최저가와 현재 컴퓨존 판매가를 함께 사용해 판매처 변경이 지수에 영향을 줄 수 있습니다.",
     "brand": "Quite Terrible",
     "brandTagline": "꽤 끔찍한 램값 기록소",
     "homeLabel": "Quite Terrible 홈",
@@ -297,6 +302,11 @@
     "notesRangeHigh": "오늘 가격은 최근 30일 범위({low}~{high})에서 위쪽({pos}%)에 있습니다. 급하지 않다면 지켜볼 만합니다."
   },
   "en": {
+    "painTitle": "Today’s RAM Pain Index",
+    "painCount": "{date} · {n} models",
+    "painLevels": ["Bliss", "A little sting", "Second thoughts", "Painful", "Agony"],
+    "painLines": ["My wallet is smiling.", "Into the cart it goes.", "32 GB or 16 GB?", "Time to close some tabs.", "Another upgrade postponed."],
+    "painMethod": "We average where each price sits in its 90-day range, from 0 at the low to 100 at the high. Flat prices score 50. Only RAM with 7 or more days of data and a price checked within 36 hours qualifies.",
     "brand": "Quite Terrible",
     "brandTagline": "Tracking quite terrible RAM prices",
     "homeLabel": "Quite Terrible home",
@@ -594,6 +604,11 @@
     "notesRangeHigh": "Today’s price sits high in its 30-day range ({low}–{high}), at {pos}%. If you are not in a hurry, it may be worth watching."
   },
   "ja": {
+    "painTitle": "今日のメモリ痛み指数",
+    "painCount": "{date} · {n}製品",
+    "painLevels": ["平穏", "少し痛い", "迷い始める", "かなり痛い", "激痛"],
+    "painLines": ["財布もにっこり。", "ひとまずカートへ。", "32GBか16GBか迷います。", "まずはタブを閉じます。", "今日も増設はお預けです。"],
+    "painMethod": "過去90日間の最安値を0、最高値を100として、各製品の現在価格の位置を平均します。変動がなければ50です。7日分以上の記録があり、36時間以内に価格を確認したメモリが対象です。",
     "brand": "Quite Terrible",
     "brandTagline": "かなりひどいメモリ相場記録所",
     "homeLabel": "Quite Terrible ホーム",
@@ -891,6 +906,11 @@
     "notesRangeHigh": "本日の価格は直近30日の範囲（{low}〜{high}）の上のほう、{pos}%の位置です。急がないなら様子見も一案です。"
   },
   "de": {
+    "painTitle": "RAM-Schmerzindex heute",
+    "painCount": "{date} · {n} Modelle",
+    "painLevels": ["Entspannt", "Leichtes Ziehen", "Erste Zweifel", "Schmerzhaft", "Unerträglich"],
+    "painLines": ["Mein Geldbeutel freut sich.", "Ab in den Warenkorb.", "32 GB oder doch 16 GB?", "Erst mal Tabs schließen.", "Das Upgrade muss warten."],
+    "painMethod": "Wir mitteln die Position der Preise in ihrer jeweiligen 90-Tage-Spanne. Das Tief zählt 0, das Hoch 100, ein konstanter Preis 50. Berücksichtigt werden RAM-Modelle mit mindestens 7 erfassten Tagen und einer Preisprüfung innerhalb von 36 Stunden.",
     "brand": "Quite Terrible",
     "brandTagline": "Das Archiv ziemlich schrecklicher RAM-Preise",
     "homeLabel": "Quite Terrible – Startseite",

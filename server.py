@@ -184,6 +184,28 @@ def render_page(lang, page, market, base='', static=False, site='', product=None
     return PLACEHOLDER.sub(fill, template)
 
 
+def ram_pain(products, at):
+    """Equal weight per fresh RAM model with at least a week of observations."""
+    scores, latest = [], []
+    for p in products:
+        if p['category'] != 'ram' or not p['price'] or not p['observed_at']:
+            continue
+        checked = parse_time(p['observed_at'])
+        if not 0 <= (at - checked).total_seconds() <= STALE_SECONDS:
+            continue
+        prices = [point['price'] for point in p['history']
+                  if at - dt.timedelta(days=90) <= parse_time(point['at']) <= at]
+        if len(prices) < 7:
+            continue
+        low, high = min(prices), max(prices)
+        scores.append(50 if high == low else 100 * (p['price'] - low) / (high - low))
+        latest.append(checked)
+    if not scores:
+        return None
+    return {'score': round(sum(scores) / len(scores)), 'count': len(scores),
+            'observed_at': stamp(max(latest))}
+
+
 def prices_payload(market, demo=False):
     with session() as db:
         products = demo_products(market) if demo else [product_view(db, p, market) for p in PRODUCTS]
@@ -192,7 +214,8 @@ def prices_payload(market, demo=False):
             item['coupangOffer'] = coupang_offer(db, p) if market == 'KR' and not demo else None
         runs = [dict(r) for r in db.execute("SELECT * FROM runs WHERE job LIKE 'prices:%' AND job!='prices:coupang'")]
     return {'market': market, 'currency': CURRENCY[market], 'demo': demo,
-            'generated_at': stamp(), 'products': products, 'runs': runs}
+            'generated_at': stamp(), 'products': products, 'runs': runs,
+            'ramPain': None if demo else ram_pain(products, now())}
 
 
 NEWS_PER_PUBLISHER_DAY = 2

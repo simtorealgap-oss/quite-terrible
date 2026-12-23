@@ -7,7 +7,7 @@ from unittest.mock import patch
 from store import connect, save_quotes, product_view, coupang_offer, PRODUCTS, stamp, now, demo_products
 from collectors import (COMPUZONE, compuzone_quotes, danawa_products, danawa_quotes, bestbuy_quotes, ebay_quotes, coupang_quotes, coupang_authorization,
     matches, parse_news, update_news, update_prices, import_feed, COUPANG_SEARCH)
-from server import preferred_lang, default_market, render_page, prices_due, prices_payload
+from server import ram_pain, preferred_lang, default_market, render_page, prices_due, prices_payload
 from seo import product_static
 
 NO_COUPANG={'COUPANG_ACCESS_KEY':'','COUPANG_SECRET_KEY':''}
@@ -37,6 +37,19 @@ class Prices(unittest.TestCase):
 
     def view(self):
         return product_view(self.db, PRODUCTS[0], 'KR', self.at)
+
+    def test_ram_pain_uses_fresh_ram_with_history_only(self):
+        def item(price, history, category='ram', age=0):
+            return dict(category=category, price=price, observed_at=stamp(self.at-dt.timedelta(days=age)),
+                        history=[dict(at=stamp(self.at-dt.timedelta(days=i)),price=v) for i,v in enumerate(history)])
+        ignored = [item(10,[10]*6), item(None,[10]*7), item(10,[10]*7,'gpu'), item(10,[10]*7,age=2)]
+        self.assertIsNone(ram_pain(ignored,self.at))
+        high = item(20,[20]+[10]*6)
+        low = item(10,[10]+[20]*6)
+        self.assertEqual(ram_pain([high],self.at)['score'],100)
+        self.assertEqual(ram_pain([low],self.at)['score'],0)
+        mixed = ram_pain([high,item(10,[10]*7)]+ignored,self.at)
+        self.assertEqual((mixed['count'],mixed['score']),(2,75))
 
     def test_compuzone_replaces_danawa_and_holds_per_product(self):
         save_quotes(self.db,[
