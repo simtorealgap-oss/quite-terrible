@@ -25,7 +25,42 @@
       Date.now() - Date.parse(p.observed_at) <= 36 * 3600000;
     const picks = ['up','flat','down'];
     const directionOf = n => n > 0 ? 'up' : n < 0 ? 'down' : 'flat';
-    let selected = '', opened = false;
+    let selected = '';
+    const ui = T.marketUI;
+    const dialog = $('#ledger');
+    const dateTime = t => new Date(t).toLocaleString(locale, {
+      year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:zone
+    });
+    const historyButton = mode => `<button class="records" data-history="${mode}" aria-haspopup="dialog">${esc(ui.details)} <span aria-hidden="true">↗</span></button>`;
+    function showLedger(mode, g, positions, total, mark) {
+      const trading = mode === 'trade';
+      const forecasts = g.pending ? [g.pending,...g.predictions] : g.predictions;
+      const line = (name,detail,right,extra='') => `<li><div><b>${esc(name)}</b><small>${esc(detail)}</small></div><div><b>${esc(right)}</b><small>${esc(extra)}</small></div></li>`;
+      const block = (title,items) => `<h3>${esc(title)} <span>${items.length}</span></h3>${items.length ? '<ol>'+items.join('')+'</ol>' : '<p>'+esc(ui.empty)+'</p>'}`;
+      let balance = g.cash;
+      const body = trading ? `
+        <div class="ledger-totals"><div>${esc(text.assets)}<b>${cash(total)}</b></div><div>${esc(text.cash)}<b>${cash(g.cash)}</b></div><div>${esc(ui.profit)}<b>${cash(total-start)}</b></div></div>
+        ${block(text.book,positions.map(([id,h]) => line(h.name,say('owned',{n:h.qty}),cash(mark([id,h])),live(product(id)) ? money(product(id).price)+' × '+h.qty : '*')))}
+        ${positions.some(([id])=>!live(product(id))) ? '<p>* '+esc(text.fallback)+'</p>' : ''}
+        ${block(ui.orders,g.trades.map(t => {
+          const row = line(t.name,dateTime(t.at),text[t.kind]+' · '+cash(t.price),text.cash+' '+cash(balance));
+          balance += t.kind === 'bought' ? t.price : -t.price;
+          return row;
+        }))}` : `
+        <p>${esc(text.rule)}</p>
+        ${block(ui.picks,forecasts.map(t => line(t.name,dateTime(t.time)+' · '+ui.picked+' '+text[t.pick],
+            t.result ? text[t.result]+(t.end == null ? '' : ' · '+text[t.actual]) : ui.pending,
+            cash(t.price)+(t.end == null ? '' : ' → '+cash(t.end))+(t.endAt ? ' · '+when(t.endAt,false) : ''))))}`;
+      dialog.className = trading ? 'trade' : 'forecast';
+      dialog.innerHTML = `<header class="play-art"><h2 id="ledger-title">${esc(trading ? text.trader : text.guess)}</h2>
+        <span>${esc(trading ? say('start',{amount:cash(start)}) : say('score',g))}</span>
+        <button type="button" aria-label="${esc(T.close)}" autofocus>×</button></header>
+        <div class="ledger-body">${body}${g.legacy ? '<p>'+esc(ui.legacy)+'</p>' : ''}<p>${esc(text.saved)}</p></div>`;
+      dialog.querySelector('button').onclick = () => dialog.close();
+      if (!dialog.open) { dialog.showModal(); dialog.scrollTop = 0; }
+    }
+
+
 
     function settle(g) {
       const bet = g.pending;
@@ -37,7 +72,8 @@
       const actual = expired ? 'void' : directionOf(units(next) - bet.price);
       const result = actual === 'void' ? 'void' : actual === bet.pick ? 'hit' : 'miss';
       if (result === 'hit') g.wins++;
-      g.last = {...bet, actual, result, end: expired ? null : units(next)};
+      g.last = {...bet, actual, result, end: expired ? null : units(next), endAt: next?.at};
+      g.predictions.unshift(g.last);
       g.pending = null;
     }
 
@@ -45,6 +81,10 @@
       try {
         const raw = localStorage.getItem(key);
         const g = raw ? JSON.parse(raw) : {cash:start, holdings:{}, trades:[], wins:0, total:0};
+        if (!g.predictions) {
+          g.predictions = g.last ? [g.last] : [];
+          g.legacy = g.total > g.predictions.length + Number(Boolean(g.pending)) || g.trades.length >= 10;
+        }
         settle(g);
         const available = products.filter(live);
         const target = available.find(p => p.id === 'samsung-ddr5-32') ||
@@ -74,7 +114,6 @@
           else delete g.holdings[selected];
           const trade = {name:nameOf(p), price:cost, at:Date.now(), kind:buy ? 'bought' : 'sold'};
           g.trades.unshift(trade);
-          g.trades.length = Math.min(g.trades.length, 10);
           message = text[trade.kind] + ' · ' + cash(cost);
         }
         const encoded = JSON.stringify(g);
@@ -89,31 +128,32 @@
         const tradeButton = (k, enabled) => `<button type="button" data-trade="${k}" ${enabled ? '' : 'disabled'}>${esc(text[k])}</button>`;
         root.innerHTML = `
           <article class="play-card forecast">
-            <header><h2>${esc(text.guess)}</h2><span>${esc(say('score',g))}</span></header>
+            <header class="play-art"><h2>${esc(text.guess)}</h2><span>${esc(say('score',g))}</span></header>
+            <div class="play-body">
             <div class="play-line">${name ? `<b>${esc(name)}</b><strong>${cash(bet?.price ?? units(target))}</strong>` : esc(text.waiting)}</div>
             <div class="play-buttons">${picks.map(choice).join('')}</div>
             <div class="play-info" role="status">
-              ${bet ? `<b>${esc(say('locked',{pick:text[bet.pick]}))}</b> · ${esc(text.waiting)}` : esc(text.rule)}
+              ${bet ? `<b>${esc(say('locked',{pick:text[bet.pick]}))}</b> · ${esc(text.waiting)}` : esc(ui.predicted)}
               ${result ? `<div class="play-result">${esc(text[result.result])} · ${esc(result.name)} · ${esc(text[result.pick])} · ${cash(result.price)} → ${result.end == null ? '—' : cash(result.end)}</div>` : ''}
             </div>
+            ${historyButton("forecast")}</div>
           </article>
           <article class="play-card trade">
-            <header><h2>${esc(text.trader)}</h2><span>${esc(say('start',{amount:cash(start)}))}</span></header>
+            <header class="play-art"><h2>${esc(text.trader)}</h2><span>${esc(say('start',{amount:cash(start)}))}</span></header>
+            <div class="play-body">
             <div class="play-line"><b>${esc(text.assets)}</b><strong>${cash(total)}</strong><span title="${esc(text.gain)}">${delta((total/start-1)*100,true)}</span></div>
             <div class="play-order">
               <select aria-label="${esc(text.trader)}" ${p ? '' : 'disabled'}>${choices.map(x => `<option value="${esc(x.id)}" ${selected === x.id ? 'selected' : ''}>${esc(nameOf(x))} · ${live(x) ? money(x.price) : '—'}</option>`).join('')}</select>
               ${tradeButton('buy',cost && g.cash >= cost)}${tradeButton('sell',cost && g.holdings[selected])}
             </div>
             <div class="play-info">${esc(text.cash)} <b>${cash(g.cash)}</b> · ${esc(say('owned',{n:g.holdings[selected]?.qty || 0}))} <b role="status">${esc(message)}</b></div>
-            <details ${opened ? 'open' : ''}><summary>${esc(text.book)} (${positions.length}) · ${esc(text.history)}</summary>
-              ${positions.map(pos => `<div>${esc(pos[1].name)} × ${pos[1].qty} · ${cash(mark(pos))}${live(product(pos[0])) ? '' : ' *'}</div>`).join('') || esc(text.none)}
-              ${positions.some(([id]) => !live(product(id))) ? `<div>* ${esc(text.fallback)}</div>` : ''}
-              ${g.trades.length ? '<hr>' : ''}
-              ${g.trades.map(t => `<div>${esc(when(t.at))} · ${esc(text[t.kind])} · ${esc(t.name)} · ${cash(t.price)}</div>`).join('')}
-            </details>
+            ${historyButton("trade")}</div>
           </article>
           <small>${esc(text.saved)}</small>`;
-        root.querySelector('details').ontoggle = e => { opened = e.target.open; };
+        for (const button of root.querySelectorAll('[data-history]')) {
+          button.onclick = () => showLedger(button.dataset.history,g,positions,total,mark);
+        }
+        if (dialog.open) showLedger(dialog.className,g,positions,total,mark);
         root.querySelector('select').onchange = e => {
           selected = e.target.value;
           play();
@@ -127,7 +167,7 @@
     }
     root.onclick = e => {
       const b = e.target.closest('button');
-      if (!b || b.disabled) return;
+      if (!b || b.disabled || b.dataset.history) return;
       const action = b.dataset.trade;
       play(action || 'pick', b.dataset.pick);
       if (action) root.querySelector('button[data-trade="'+action+'"]:enabled')?.focus({preventScroll:true});

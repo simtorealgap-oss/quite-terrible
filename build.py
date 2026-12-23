@@ -5,8 +5,10 @@
     python3 build.py                          # site served from a domain root
 """
 import argparse
+from world import world_payload
 import json
 import shutil
+import os
 from pathlib import Path
 from store import ROOT
 from server import LANGS, PRODUCTS, render_page, prices_payload, news_payload, seo_products, ads_config
@@ -80,12 +82,13 @@ def build(out, base='', site=''):
                                           products=by_lang[lang], alt_langs=[l for l in LANGS if p['id'] in priced[l]]))
     data = out / 'data'
     data.mkdir()
+    write_json(data / 'world.json', world_payload(refresh=os.getenv('GITHUB_ACTIONS') == 'true'))
     for market in ('KR', 'US', 'JP', 'DE'):
         write_json(data / f'prices-{market}.json', prices_payload(market))
         write_json(data / f'prices-{market}-demo.json', prices_payload(market, demo=True))
     for lang in LANGS:
         write_json(data / f'news-{lang}.json', news_payload(lang))
-    for name in ('app.js', 'games.js', 'styles.css', 'favicon.svg', 'og.png'):
+    for name in ('app.js', 'games.js', 'world.js', 'flight.png', 'trader.png', 'world.png', 'styles.css', 'favicon.svg', 'og.png'):
         shutil.copy(ROOT / 'static' / name, out / name)
     (out / 'lang.js').write_text(LANG_JS)
     # "/" carries the full Korean price page for crawlers (no JS: Naver, link previews, verification bots);

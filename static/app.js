@@ -386,6 +386,7 @@ async function loadPrices() {
   } catch {
     if (id !== priceRequest) return;
     $('#games').hidden = true;
+    $('#world').hidden = true;
     $('#ram-pain').hidden = true;
     $('#price-status').dataset.state = 'error';
     $('#price-status-text').textContent = T.loadError;
