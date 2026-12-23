@@ -86,7 +86,7 @@ def prices_due(db, at=None, hour=None):
     """Daily morning check: run once per KST day after the configured hour, at once if never run."""
     at = (at or now()).astimezone(KST)
     hour = int(os.getenv('PRICE_RUN_HOUR_KST', '9')) if hour is None else hour
-    row = db.execute("SELECT * FROM runs WHERE job='prices:danawa'").fetchone()
+    row = db.execute("SELECT * FROM runs WHERE job='prices:compuzone'").fetchone()
     if row is None:
         return True
     if row['state'] != 'ok' and (at - parse_time(row['attempted_at'])).total_seconds() < 3600:

@@ -69,8 +69,10 @@ const categoryTag = category => category === 'ram' ? T.catRamShort : T.catGpuSho
 const fullName = p => `${p.brand} ${p.name} · ${p.spec}`;
 const nameOf = p => (boot.lang === 'ko' && p.shortKo) || p.short;
 const productHref = p => `${esc(boot.base || '')}/${boot.lang}/${esc(p.id)}/`;
-const sourceName = source => ({danawa: T.srcDanawa, kakaku: T.srcKakaku, bestbuy: T.srcBestbuy, ebay: T.srcEbay, coupang: T.coupangShort}[source] || T.srcFeed);
+const sourceName = source => ({compuzone: T.srcCompuzone, danawa: T.srcDanawa, kakaku: T.srcKakaku, bestbuy: T.srcBestbuy, ebay: T.srcEbay, coupang: T.coupangShort}[source] || T.srcFeed);
 const bestOffer = p => (p.offers || []).find(o => !o.stale && o.stock !== 'out_of_stock' && o.price);
+const missingPrice = p => (p.offers || []).some(o => !o.stale && o.stock === 'out_of_stock')
+  ? T.soldOut : p.observed_at ? T.stale : T.awaiting;
 const offerSource = o => o ? `${sourceName(o.source)}${o.shops ? ` · ${fmt('sellersN', {n: o.shops})}` : ''}` : '';
 const safeHref = value => {
   try {
@@ -191,7 +193,7 @@ document.documentElement.addEventListener('pointerleave', clearCursor);
 
 /* Prices page */
 function quoteHtml(p, extra) {
-  if (p.price == null) return `<span class="quote-price muted">${esc(p.observed_at ? T.stale : T.awaiting)}</span>`;
+  if (p.price == null) return `<span class="quote-price muted">${esc(missingPrice(p))}</span>`;
   return `<span class="quote-price">${money(p.price)}</span>${extra}`;
 }
 
@@ -250,10 +252,10 @@ function rangeHtml(p) {
 }
 
 function rowHtml(p) {
-  const price = p.price == null ? `<span class="muted">${esc(p.observed_at ? T.stale : T.awaiting)}</span>` : `<span class="price">${money(p.price)}</span>`;
+  const price = p.price == null ? `<span class="muted">${esc(missingPrice(p))}</span>` : `<span class="price">${money(p.price)}</span>`;
   return `<tr class="row" data-product="${esc(p.id)}">
     <td><div class="prod"><span class="prod-icon ${p.category}">${icons[p.category]}</span><div><a class="prod-name" href="${productHref(p)}" data-product="${esc(p.id)}">${esc(nameOf(p))}</a><span class="prod-spec">${esc(fullName(p))}</span></div></div></td>
-    <td class="num">${price}</td>
+    <td class="num">${price}${bestOffer(p)?.held ? `<small class="prod-spec">${esc(when(p.observed_at))}</small>` : ''}</td>
     <td class="num">${delta(p.change)}</td>
     <td class="num hide-sm">${delta(p.change7)}</td>
     <td class="hide-md">${rangeHtml(p)}</td>
@@ -271,6 +273,7 @@ function renderStatus() {
   // A failed check is not shown to readers: the label just says when the prices shown were checked.
   else if (priced) [kind, label] = ['live', fmt('statusLive', {time: when(last)})];
   label += ` · ${T['market' + state.market] || state.market}`;
+  if (data.products.some(p => bestOffer(p)?.source === 'compuzone')) label += ' · ' + T.srcCompuzone;
   $('#price-status').dataset.state = kind;
   $('#price-status-text').textContent = label;
   const banner = $('#banner');
@@ -406,7 +409,7 @@ addEventListener('resize', () => {
   }, 150);
 });
 
-// Where to buy: Coupang on top, then the single lowest price from the comparison source (Danawa in Korea).
+// Where to buy: Coupang on top, then the single lowest price from the comparison source (Compuzone in Korea).
 // A Coupang price appears only when it came from the Coupang Partners API (p.coupangOffer); without it
 // the Coupang row is a plain link to Coupang's search results and shows no price.
 const coupangHref = p => state.market === 'KR' && !state.demo ? safeHref(p.coupang) : null;
@@ -440,7 +443,7 @@ function bestRow(p) {
   const meta = ['danawa', 'kakaku'].includes(o.source) ? fmt('danawaMeta', {shops: o.shops ?? '—', time: when(o.observed_at)})
     : [offerSource(o), fmt('checkedAt', {time: when(o.observed_at)})].join(' · ');
   return sellerRow({mall: sourceName(o.source), kind: esc(o.source), name: o.title || o.merchant, meta: esc(meta), href,
-    cta: {danawa: T.danawaGo, kakaku: T.kakakuGo}[o.source] || sourceName(o.source), sponsored: Boolean(o.affiliate_url),
+    cta: {compuzone: T.compuzoneGo, danawa: T.danawaGo, kakaku: T.kakakuGo}[o.source] || sourceName(o.source), sponsored: Boolean(o.affiliate_url),
     price: `<span class="price">${money(o.amount)}</span>`});
 }
 function buyHtml(p) {
@@ -456,10 +459,11 @@ const MAKERS = ['samsung', 'hynix', 'micron', 'klevv', 'corsair', 'gskill'];
 const SIZES = [16, 32, 64];
 function makerCell(p, lowest) {
   if (!p) return `<td class="num"><span class="muted" title="${esc(T.makerNone)}">—</span></td>`;
-  const price = p.price == null ? `<span class="muted">${esc(p.observed_at ? T.stale : T.awaiting)}</span>` : `<span class="price">${money(p.price)}</span>`;
+  const price = p.price == null ? `<span class="muted">${esc(missingPrice(p))}</span>` : `<span class="price">${money(p.price)}</span>`;
   const notes = [
+    bestOffer(p)?.held ? esc(when(p.observed_at, false)) : '',
     p.kit ? `<span class="mk-kit">${esc(`${p.capacity / p.kit}GB×${p.kit}`)}</span>` : '',
-    p.price != null && p.price === lowest ? `<span class="tag low">${esc(T.makerLowest)}</span>` : '',
+    p.price != null && p.price === lowest && !bestOffer(p)?.held ? `<span class="tag low">${esc(T.makerLowest)}</span>` : '',
     p.change != null ? delta(p.change) : '',
   ].join('');
   return `<td class="num"><a class="mk-cell" href="${productHref(p)}" data-product="${esc(p.id)}">${price}${notes ? `<span class="mk-sub">${notes}</span>` : ''}</a></td>`;
@@ -467,7 +471,7 @@ function makerCell(p, lowest) {
 function renderMakers() {
   const ram = state.prices.products.filter(p => p.category === 'ram' && p.generation === 'DDR5' && p.maker);
   const lowest = Object.fromEntries(SIZES.map(size => {
-    const prices = ram.filter(p => p.capacity === size && p.price != null).map(p => p.price);
+    const prices = ram.filter(p => p.capacity === size && p.price != null && !bestOffer(p)?.held).map(p => p.price);
     return [size, prices.length ? Math.min(...prices) : null];
   }));
   $('#maker-rows').innerHTML = MAKERS.filter(m => ram.some(p => p.maker === m)).map(m => `<tr>

@@ -5,12 +5,19 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from store import connect, save_quotes, product_view, coupang_offer, PRODUCTS, stamp, now, demo_products
-from collectors import (danawa_products, danawa_quotes, bestbuy_quotes, ebay_quotes, coupang_quotes, coupang_authorization,
+from collectors import (COMPUZONE, compuzone_quotes, danawa_products, danawa_quotes, bestbuy_quotes, ebay_quotes, coupang_quotes, coupang_authorization,
     matches, parse_news, update_news, update_prices, import_feed, COUPANG_SEARCH)
 from server import preferred_lang, default_market, render_page, prices_due, prices_payload
 from seo import product_static
 
 NO_COUPANG={'COUPANG_ACCESS_KEY':'','COUPANG_SECRET_KEY':''}
+
+
+def compuzone_page(code, title, price="383,000"):
+    return (f'<title>{title} : 컴퓨존</title>'
+            f"""<a class="buy" onclick="buy_direct('{code}',1)">구매하기</a>"""
+            f'<div class="price_real"><div style="display:none;">123,000</div>{price.replace("3","&#51;")}<span>'
+            f'<font id="end_price0">{price}</font>').encode('cp949')
 
 
 class Prices(unittest.TestCase):
@@ -30,6 +37,17 @@ class Prices(unittest.TestCase):
 
     def view(self):
         return product_view(self.db, PRODUCTS[0], 'KR', self.at)
+
+    def test_compuzone_replaces_danawa_and_holds_per_product(self):
+        save_quotes(self.db,[
+            self.quote(source='danawa',price=1,observed_at=stamp(self.at-dt.timedelta(days=4))),
+            self.quote(source='compuzone',observed_at=stamp(self.at-dt.timedelta(days=2))),
+            self.quote(source='compuzone',product_id=PRODUCTS[1]['id'])])
+        self.assertEqual(self.view()['price'],100000)
+        self.assertTrue(self.view()['offers'][0]['held'])
+        self.assertEqual([r['price'] for r in self.view()['history']],[1,100000])
+        save_quotes(self.db,[self.quote(source='compuzone',stock='out_of_stock',price=None)])
+        self.assertIsNone(self.view()['price'])
 
     def test_stale_and_sold_out_never_win(self):
         save_quotes(self.db,[self.quote(price=1, observed_at=stamp(self.at-dt.timedelta(days=2))),
@@ -167,28 +185,30 @@ class SevenDay(unittest.TestCase):
                 self.assertIsNotNone(demo_products('KR')[0]['change7'])
 
     def test_update_prices_waits_between_requests_and_isolates_failures(self):
-        flight=json.dumps('1:{"products":[{"productSeq":"9","productName":"삼성전자 DDR5-5600","bundleName":"16GB","minPrice":349690,"shopCount":303,"categorySeq3":221725,"priceCompareStatusType":"가격비교"}]}')[1:-1]
-        page=f'<script>self.__next_f.push([1,"{flight}"])</script>'.encode()
-        calls=[]
-        pages=[]
-        def fake_fetch(url,headers=None):
-            if 'prod.danawa.com' in url:  # the cheapest match's product page (no price block here: kept as is)
-                pages.append(url); return b'<html></html>'
+        calls, waits = [], []
+        def fake_fetch(url):
             calls.append(url)
-            if len(calls)==3: raise TimeoutError  # third product fails
-            return page
-        waits=[]
+            if len(calls) == 3:
+                raise TimeoutError
+            listing = next(x for x in COMPUZONE.values() if url.endswith('ProductNo='+x['code']))
+            return compuzone_page(**listing)
         with tempfile.TemporaryDirectory() as directory:
             with connect(Path(directory)/'test.db') as db:
                 with patch('collectors.fetch',side_effect=fake_fetch), patch.dict('os.environ',NO_COUPANG):
-                    import os; os.environ.pop('BESTBUY_API_KEY',None); os.environ.pop('PRICE_FEED_URL',None)
                     result=update_prices(db,sleep=waits.append,market='KR')
-                self.assertEqual(len(calls),len(PRODUCTS))
-                self.assertEqual(sorted(waits),sorted([10]*(len(PRODUCTS)-1)+[5]*len(pages)))
-                self.assertEqual(len(pages),1)
-                self.assertEqual(result[0]['matched']['samsung-ddr5-16'],1)
+                self.assertEqual(len(calls),len(COMPUZONE))
+                self.assertEqual(waits,[5]*(len(COMPUZONE)-1))
+                self.assertEqual(result[0]['count'],len(COMPUZONE)-1)
                 self.assertIn('TimeoutError',result[0]['error'])
-                self.assertEqual(db.execute("select state from runs where job='prices:danawa'").fetchone()[0],'error')
+                self.assertEqual(product_view(db,PRODUCTS[0],'KR')['price'],383000)
+                self.assertEqual(db.execute("select state from runs where job='prices:compuzone'").fetchone()[0],'error')
+        listing = COMPUZONE[PRODUCTS[0]['id']]
+        raw = compuzone_page(**listing)
+        for bad in [raw.replace(b'383,000',b'999,000'),raw.replace(b'<title>',b'<title>other')]:
+            with self.assertRaises(ValueError):
+                compuzone_quotes(PRODUCTS[0],bad,stamp())
+        sold = raw.split(b'<a ')[0] + ('<a class="order ReturnOrderPop " data-pid="'+listing['code']+'">재입고 알림</a>').encode('cp949')
+        self.assertIsNone(compuzone_quotes(PRODUCTS[0],sold,stamp())[0]['price'])
 
     def test_ebay_keeps_new_fixed_price_items_from_rated_sellers(self):
         gpu=next(p for p in PRODUCTS if p['id']=='rtx-5080')
@@ -238,7 +258,7 @@ class SevenDay(unittest.TestCase):
             with connect(Path(directory)/'test.db') as db:
                 kst=dt.timezone(dt.timedelta(hours=9))
                 self.assertTrue(prices_due(db,dt.datetime(2026,11,1,3,0,tzinfo=kst),9))
-                db.execute("insert into runs values('prices:danawa','2026-10-31T00:05:00+00:00','2026-10-31T00:05:00+00:00','ok','x')")
+                db.execute("insert into runs values('prices:compuzone','2026-10-31T00:05:00+00:00','2026-10-31T00:05:00+00:00','ok','x')")
                 self.assertFalse(prices_due(db,dt.datetime(2026,10,31,20,0,tzinfo=kst),9))
                 self.assertFalse(prices_due(db,dt.datetime(2026,11,1,8,59,tzinfo=kst),9))
                 self.assertTrue(prices_due(db,dt.datetime(2026,11,1,9,0,tzinfo=kst),9))
@@ -323,11 +343,13 @@ class Coupang(unittest.TestCase):
         listing={'rCode':'0','rMessage':'','data':{'productData':[coupang_item(1,'ASUS PRIME 지포스 RTX 5080 O16G OC D7 16GB',2885140,rocket=True)]}}
         def fake_fetch(url,headers=None,data=None):
             calls.append((url,headers))
+            if url.endswith('ProductNo='+COMPUZONE['rtx-5080']['code']):
+                return compuzone_page(**COMPUZONE['rtx-5080'], price='2,539,000')
             return json.dumps(listing).encode() if url.startswith('https://api-gateway.coupang.com/') else danawa_page()
         env={'COUPANG_ACCESS_KEY':'ak','COUPANG_SECRET_KEY':'sk','BESTBUY_API_KEY':'','PRICE_FEED_URL':'','EBAY_CLIENT_ID':''}
         with patch('collectors.fetch',side_effect=fake_fetch), patch.dict('os.environ',env):
             result=update_prices(self.db,sleep=waits.append)
-            update_prices(self.db,sleep=waits.append)  # within the hour: Danawa again, Coupang left alone
+            update_prices(self.db,sleep=waits.append)  # within the hour: Compuzone again, Coupang left alone
         searches=[c for c in calls if 'api-gateway.coupang.com' in c[0]]
         searchable=[p for p in PRODUCTS if p.get('coupangSearch')]
         self.assertEqual(len(searches),len(searchable))

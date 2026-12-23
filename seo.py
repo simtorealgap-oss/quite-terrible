@@ -195,12 +195,18 @@ def product_ld(p, lang, absolute, currency='KRW'):
     return data
 
 
+def held_date(p, lang):
+    if (best_offer(p) or {}).get('held'):
+        return f'<small class="prod-spec">{html.escape(when_text(p["observed_at"], lang))}</small>'
+    return ''
+
+
 def prerender_row(p, lang, base, strings, currency='KRW'):
     """Plain rows crawlers can read; app.js replaces them with the interactive table."""
     href = html.escape(f'{base}{page_path(lang, "product", p["id"])}')
     return (f'<tr class="row"><td><div class="prod"><div><a class="prod-name" href="{href}">{html.escape(name_of(p, lang))}</a>'
             f'<span class="prod-spec">{html.escape(full_name(p))}</span></div></div></td>'
-            f'<td class="num"><span class="price">{html.escape(won(p.get("price"), lang, currency))}</span></td>'
+            f'<td class="num"><span class="price">{html.escape(won(p.get("price"), lang, currency))}</span>{held_date(p, lang)}</td>'
             '<td class="num">—</td><td class="num hide-sm">—</td><td class="hide-md"></td><td class="hide-sm"></td>'
             f'<td class="num hide-md">{(best_offer(p) or {}).get("shops") or "—"}</td>'
             + '</tr>')
@@ -221,7 +227,7 @@ def maker_rows(products, lang, base, strings, currency='KRW'):
                 cells.append('<td class="num"><span class="muted">—</span></td>')
                 continue
             href = html.escape(f'{base}{page_path(lang, "product", p["id"])}')
-            cells.append(f'<td class="num"><a class="mk-cell" href="{href}"><span class="price">{html.escape(won(p.get("price"), lang, currency))}</span></a></td>')
+            cells.append(f'<td class="num"><a class="mk-cell" href="{href}"><span class="price">{html.escape(won(p.get("price"), lang, currency))}</span>{held_date(p, lang)}</a></td>')
         if any('mk-cell' in c for c in cells):
             rows.append(f'<tr><th scope="row">{html.escape(strings["maker_" + maker])}</th>{"".join(cells)}</tr>')
     return ''.join(rows)
@@ -266,12 +272,12 @@ def product_notes(p, lang, strings, money):
             + ''.join(out) + '</section>')
 
 
-SOURCES = {'danawa': ('srcDanawa', 'danawaGo'), 'kakaku': ('srcKakaku', 'kakakuGo'), 'coupang': ('coupangShort', 'coupangGo')}
+SOURCES = {'compuzone': ('srcCompuzone', 'compuzoneGo'), 'danawa': ('srcDanawa', 'danawaGo'), 'kakaku': ('srcKakaku', 'kakakuGo'), 'coupang': ('coupangShort', 'coupangGo')}
 
 
 def product_static(p, lang, strings, currency='KRW'):
     """Where to buy, for crawlers and no-JS readers: on Korean prices Coupang first, then the lowest price
-    from the comparison site (Danawa in Korea, Kakaku.com in Japan). app.js swaps in the chart and live
+    from the comparison site (Compuzone in Korea, Kakaku.com in Japan). app.js swaps in the chart and live
     detail. A Coupang price only ever comes from the Partners API."""
     if currency != 'KRW':
         p = {k: v for k, v in p.items() if k not in ('coupang', 'coupangOffer')}
@@ -291,7 +297,10 @@ def product_static(p, lang, strings, currency='KRW'):
     best = best_offer(p)
     if best and best.get('url'):
         label, go = SOURCES.get(best.get('source'), ('srcDanawa', 'danawaGo'))
-        meta = strings['danawaMeta'].format(shops=best.get('shops') or '—', time=when_text(best['observed_at'], lang))
+        if best.get('source') == 'compuzone':
+            meta = strings['checkedAt'].format(time=when_text(best['observed_at'], lang))
+        else:
+            meta = strings['danawaMeta'].format(shops=best.get('shops') or '—', time=when_text(best['observed_at'], lang))
         rows.append(seller_row(strings[label], best.get('source') or 'danawa', best['title'], meta,
                                f'<span class="price">{html.escape(won(best.get("amount"), lang, currency))}</span>',
                                best['url'], strings[go], False))

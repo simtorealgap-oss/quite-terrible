@@ -1,4 +1,4 @@
-"""Daily price sources (Danawa; Coupang, eBay, Best Buy and feeds when configured) and language-specific news headlines."""
+"""Daily price sources (Compuzone; Coupang, eBay, Best Buy and feeds when configured) and language-specific news headlines."""
 import datetime as dt
 import base64
 import email.utils
@@ -361,8 +361,45 @@ def collect(db, source, products, request, parse, sleep, delay, job=None):
     return {'source': source, 'count': count, 'matched': matched, **({} if ok else {'error': message})}
 
 
+# Pin each listing to its reviewed SKU and title. A changed page must not
+# silently attribute a different model or a related product's price to it.
+COMPUZONE = json.loads((Path(__file__).parent / 'config/compuzone.json').read_text())
+
+
+def compuzone_url(product):
+    code = COMPUZONE[product['id']]['code']
+    return f'https://www.compuzone.co.kr/product/product_detail.htm?ProductNo={code}'
+
+
+def compuzone_quotes(product, raw, at):
+    listing = COMPUZONE[product['id']]
+    code = listing['code']
+    page = raw.decode('cp949', 'replace')
+    title = re.search(r'<title>(.*?)\s*:\s*컴퓨존</title>', page, re.I)
+    if not title or html.unescape(title[1]).strip() != listing['title']:
+        raise ValueError('Compuzone product changed')
+    buy = re.search(rf"""<a\s+class="buy"[^>]*buy_direct\('{code}',[^>]*>구매하기</a>""", page)
+    sold = re.search(rf'\bReturnOrderPop\s*" data-pid="{code}"[^>]*>재입고 알림', page)
+    if bool(buy) == bool(sold):
+        raise ValueError('Unknown Compuzone stock')
+    price = None
+    if buy:
+        # Ignore the hidden number. The displayed price and one-unit total
+        # must agree before accepting a quote.
+        visible = html.unescape(re.sub(r'<div style="display:none;">[\d,]+</div>', '', page))
+        sale = re.search(r'class="price_real">\s*([\d,]+)<span', visible)
+        total = re.search(r'id="end_price0"[^>]*>\s*([\d,]+)</font>', visible)
+        if not sale or not total or sale[1] != total[1]:
+            raise ValueError('Unconfirmed Compuzone price')
+        price = int(sale[1].replace(',', ''))
+    return [dict(product_id=product['id'], market='KR', source='compuzone', offer_key=code,
+                 merchant='컴퓨존', title=listing['title'], url=compuzone_url(product),
+                 price=price, shipping=None, stock='in_stock' if buy else 'out_of_stock',
+                 shops=1 if buy else 0, observed_at=at)]
+
+
 def update_prices(db, sleep=time.sleep, market=None):
-    """market='KR' (Danawa, Coupang), 'JP' (Kakaku.com), 'US' (eBay, Best Buy) or 'DE' (eBay Germany);
+    """market='KR' (Compuzone, Coupang), 'JP' (Kakaku.com), 'US' (eBay, Best Buy) or 'DE' (eBay Germany);
     None runs every source."""
     korea, japan, us = market in (None, 'KR'), market in (None, 'JP'), market in (None, 'US')
     ebay_markets = [m for m in EBAY_MARKETS if market in (None, m)]
@@ -371,9 +408,8 @@ def update_prices(db, sleep=time.sleep, market=None):
         outcomes.append(collect(db, 'kakaku', [p for p in PRODUCTS if p.get('kakaku')], kakaku_search,
             lambda p, items, at: kakaku_quotes(p, items, at), sleep, KAKAKU_DELAY))
     if korea:
-        outcomes.append(collect(db, 'danawa', PRODUCTS,
-            lambda p: danawa_products(fetch(DANAWA_SEARCH + urllib.parse.urlencode({'query': p['danawa']['query']}))),
-            lambda p, items, at: danawa_confirm(danawa_quotes(p, items, at), sleep), sleep, DANAWA_DELAY))
+        outcomes.append(collect(db, 'compuzone', [p for p in PRODUCTS if p['id'] in COMPUZONE],
+            lambda p: fetch(compuzone_url(p)), compuzone_quotes, sleep, 5))
     # Coupang prices come only from the Partners API (final approval required); without keys nothing is called.
     coupang_key, coupang_secret = os.getenv('COUPANG_ACCESS_KEY'), os.getenv('COUPANG_SECRET_KEY')
     if korea and coupang_key and coupang_secret and coupang_due(db):

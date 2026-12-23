@@ -145,7 +145,7 @@ def product_view(db, product, market, at=None):
     cutoff = at - dt.timedelta(days=90)
     # Coupang's own price sits beside the comparison (coupang_offer); it never enters the lowest price,
     # history or stats.
-    # Korea: when Danawa has given nothing for longer than the hold (it blocks the collector's servers),
+    # Korea: when the primary source has given nothing for longer than the hold (it blocks the collector's servers),
     # the Coupang Partners API prices become the Korean price instead.
     use_coupang = False
     if market == 'KR':
@@ -165,6 +165,11 @@ def product_view(db, product, market, at=None):
     # Across the whole market: a product the new collection no longer matches loses its old price too.
     newest = dict(db.execute('''SELECT source, MAX(observed_at) FROM prices WHERE market=? AND observed_at<=?
         GROUP BY source''', (market, stamp(at))).fetchall())
+    # Each Compuzone SKU is checked independently. A failed check keeps
+    # that product's last observation, even if the other checks succeeded.
+    if 'compuzone' in newest and any(r['source'] == 'compuzone' for r in rows):
+        newest['compuzone'] = max(r['observed_at'] for r in rows if r['source'] == 'compuzone')
+        latest = {k: v for k, v in latest.items() if k[0] != 'danawa'}
     offers = []
     for r in latest.values():
         age = (at - parse_time(r['observed_at'])).total_seconds()
@@ -189,6 +194,8 @@ def product_view(db, product, market, at=None):
         # As for today's offers: a new collection from a source replaces everything it said before.
         for source in {r['source'] for r in batch}:
             seen = {k: v for k, v in seen.items() if k[0] != source}
+        if any(r['source'] == 'compuzone' for r in batch):
+            seen = {k: v for k, v in seen.items() if k[0] != 'danawa'}
         for r in batch:
             seen[(r['source'], r['offer_key'])] = r
         t = parse_time(when)
